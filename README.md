@@ -25,16 +25,17 @@
   <a href="#quick-start"><img src="assets/badge-python.png" alt="Python 3.11–3.13" height="18"></a>
   <a href="LICENSE"><img src="assets/badge-license.png" alt="MIT license for code" height="18"></a>
   <a href="docs/data.md"><img src="assets/badge-data.png" alt="LBS-IntentBench data guide" height="18"></a>
+  <a href="https://github.com/dongdongyue/AR-MPP/actions/workflows/check.yml"><img src="https://github.com/dongdongyue/AR-MPP/actions/workflows/check.yml/badge.svg?branch=main" alt="CPU checks" height="18"></a>
 </p>
 
 <p align="center">
   <strong>English</strong> · <a href="README_CN.md">简体中文</a><br>
-  <a href="#quick-start">Quick start</a> · <a href="#method">Method</a> · <a href="#results">Results</a> · <a href="#citation">Cite</a>
+  <a href="#quick-start">Quick Start</a> · <a href="#method">Method</a> · <a href="#results">Results</a> · <a href="#reproduce-the-main-results">Reproduction</a> · <a href="#citation">Citation</a>
 </p>
 
-**Can digital actions improve next-stay prediction beyond mobility routines?**
+**AR-MPP** is a marked temporal point process that predicts when and where a traveler will stop next using past stays and digital actions.
 
-A traveler searches for a mall (B), stops at a café (C), then checks the route to the mall. **When and where will the next stay begin?** AR-MPP combines past stays with digital actions. Each action gives an uncertain clue about a specific destination, and its influence changes over time.
+A traveler searches for a mall (B) but stops at a café (C) first. After leaving C, the traveler checks the route to B. **Does that query change the next-stop forecast?** Each action provides evidence for a specific destination, and its contribution changes over time.
 
 [![A synthetic trip from home A to café C. A route check changes the predicted next stop from home A to mall B.](assets/demo.gif)](assets/city/journey.mp4)
 
@@ -42,11 +43,13 @@ A traveler searches for a mall (B), stops at a café (C), then checks the route 
 
 ## Quick start
 
-Run the CPU example from the repository root with Python 3.11–3.13. It uses 36 synthetic histories and works offline after installation.
+Use Python 3.11–3.13. The demo fits 36 synthetic histories on CPU and runs offline after installation. If you already cloned the repository, run the last two commands from its root.
 
 ```bash
-pip install -r requirements.txt
-python demo.py
+git clone https://github.com/dongdongyue/AR-MPP.git
+cd AR-MPP
+python -m pip install -r requirements.txt
+python examples/demo.py
 ```
 
 [中文运行指南](docs/quickstart-zh.md) · [Setup and sample input](docs/data.md)
@@ -70,7 +73,7 @@ python reproduce.py prepare
 python evaluate.py
 ```
 
-The first command downloads the pinned [LBS-IntentBench](https://github.com/lbs-researcher/LBS-IntentBench) Task 3 CSV if missing (37 MB, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)), verifies SHA-256, restores the user splits and builds prediction intervals. Existing files are checked and never overwritten. The second command refits both models with the paper’s selected hyperparameters and writes `outputs/refit.json`.
+The first command downloads the pinned [LBS-IntentBench](https://github.com/lbs-researcher/LBS-IntentBench) Task 3 CSV if missing (37 MB, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)), verifies SHA-256, restores the user splits and builds prediction intervals. Existing files are checked and never overwritten. The second command refits Routine-MTPP and AR-MPP with the paper’s selected hyperparameters and writes `outputs/refit.json`.
 
 [Data and offline setup](docs/data.md#benchmark) · [Full reproduction guide](docs/experiments.md)
 
@@ -93,7 +96,15 @@ $$
 
 Summing across destinations gives the rate at which a stay begins. Each destination’s share of that rate gives its probability **given the start time**.
 
-[Full framework and model details](docs/method.md)
+To use the model in another project, run `python -m pip install -e .` from this checkout.
+
+```python
+from ar_mpp.models import ARMPP
+from ar_mpp.data import build_sequences
+from ar_mpp.training import fit_for_epochs
+```
+
+[Full framework and model details](docs/method.md) · [Model source](ar_mpp/models/ar_mpp.py) · [Training](ar_mpp/training/trainer.py) · [Code structure](docs/experiments.md#model-map)
 
 ## Results
 
@@ -111,7 +122,9 @@ Summing across destinations gives the rate at which a stay begins. Each destinat
 - **Which destinations benefit most?** Joint NLL fell most when an action named a place absent from the traveler’s recorded stays. NEW means neither a prior stay nor an action identified the place.
 - **How far ahead?** AR-MPP better predicted whether a stay would begin within 6 hours. The 24-hour interval crosses zero. Routine-MTPP performed better at 3 and 7 days.
 
-[Reproduce experiments](docs/experiments.md) · [Data and splits](docs/data.md) · [Detailed results and plots](docs/results.md) · [Missing-field evaluation and corrections](docs/results.md#missing-fields)
+**Missing fields (RQ3)** require CUDA for the full evaluation. See [setup and verification status](docs/experiments.md#missing-fields) and [published vs. corrected results](docs/results.md#missing-fields).
+
+[Reproduce experiments](docs/experiments.md) · [Data and splits](docs/data.md) · [Detailed results and plots](docs/results.md)
 
 ## Citation
 

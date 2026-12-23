@@ -6,16 +6,20 @@ from pathlib import Path
 from unittest.mock import patch
 
 from ar_mpp import prepare
-from reproduce import download_if_missing
+from ar_mpp.data.download import download_if_missing
 
 
 class PrepareTests(unittest.TestCase):
-    @patch("reproduce.urllib.request.urlopen")
+    @patch("ar_mpp.data.download.urllib.request.urlopen")
     def test_verify_before_publishing_and_reuse(self, fetch):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "data" / "sample.csv"
             digest = hashlib.sha256(b"complete").hexdigest()
-            fetch.side_effect = [io.BytesIO(b"partial"), TimeoutError(), io.BytesIO(b"complete")]
+            fetch.side_effect = [
+                io.BytesIO(b"partial"),
+                TimeoutError(),
+                io.BytesIO(b"complete"),
+            ]
             for error in (ValueError, TimeoutError):
                 with self.assertRaises(error):
                     download_if_missing(path, digest)

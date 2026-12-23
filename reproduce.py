@@ -1,99 +1,139 @@
 """Run one paper analysis at a time, stopping on the first failed check."""
+
 import argparse
-import hashlib
-import os
+from importlib.util import find_spec
 import subprocess
 import sys
-import tempfile
-import urllib.request
 from http.client import HTTPException
 from pathlib import Path
 
+from ar_mpp.data.download import download_if_missing
+
 ROOT = Path(__file__).resolve().parent
-ANALYSIS = ROOT / "study/analysis"
-REVISION = ROOT / "study/revision/experiments"
-BENCHMARK_URL = (
-    "https://raw.githubusercontent.com/lbs-researcher/LBS-IntentBench/"
-    "053d241f143ee7225b441452b3835883624edccf/"
-    "data/task3_gmt/next_step_mobility_prediction.csv"
-)
 
 
-def download_if_missing(path, expected_sha256):
-    if path.exists():
-        print("Using local Task 3 CSV. Checking SHA-256.", flush=True)
-        return
-    print("Downloading LBS-IntentBench Task 3 (37.35 MB, CC BY-NC 4.0)...", flush=True)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=path.parent) as folder:
-        tmp = Path(folder) / path.name
-        digest = hashlib.sha256()
-        with urllib.request.urlopen(BENCHMARK_URL, timeout=60) as src, tmp.open("wb") as dst:
-            while chunk := src.read(1024 * 1024):
-                if dst.tell() + len(chunk) > 37_345_650:
-                    raise ValueError("Download exceeds the pinned CSV size.")
-                digest.update(chunk)
-                dst.write(chunk)
-        if digest.hexdigest() != expected_sha256:
-            raise ValueError("Downloaded CSV failed SHA-256 verification.")
-        # Publish only verified bytes, without overwriting a concurrent download.
-        os.link(tmp, path)
-
-
-def run(script, *args):
-    print("Running", script.name, *args, flush=True)
-    subprocess.run([sys.executable, str(script), *args], cwd=ROOT, check=True)
+def run(module, *args):
+    print("Running", module, *args, flush=True)
+    subprocess.run([sys.executable, "-m", module, *args], cwd=ROOT, check=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["prepare", "smoke", "train", "baselines",
-                                         "diagnostics", "controls", "missing", "embeddings"])
+    parser.add_argument(
+        "stage",
+        choices=[
+            "prepare",
+            "smoke",
+            "train",
+            "baselines",
+            "diagnostics",
+            "controls",
+            "missing",
+            "embeddings",
+        ],
+    )
     parser.add_argument("--allow-jina-code", action="store_true")
     args = parser.parse_args()
     if args.stage == "embeddings" and not args.allow_jina_code:
-        parser.error("Review the pinned Jina model code before using --allow-jina-code.")
+        parser.error(
+            "Review the pinned Jina model code before using --allow-jina-code."
+        )
     from ar_mpp import DATA, REFERENCE, prepare
+
     if args.stage == "prepare":
         try:
             download_if_missing(DATA, REFERENCE["input_sha256"])
             intervals, _, _ = prepare()
         except (OSError, HTTPException, ValueError) as exc:
-            parser.exit(1, f"Preparation failed: {exc}\nSee docs/data.md for manual setup.\n")
+            parser.exit(
+                1, f"Preparation failed: {exc}\nSee docs/data.md for manual setup.\n"
+            )
         censored = sum(not row.has_event for row in intervals)
-        print(f"Dataset ready. SHA-256 and counts verified. Right-censored intervals: {censored}")
+        print(
+            f"Dataset ready. SHA-256 and counts verified. Right-censored intervals: {censored}"
+        )
         return
+    if args.stage == "embeddings":
+        outputs = ROOT / "outputs"
+        required = {
+            "train": ["cross_validation/nested_results.json"],
+            "diagnostics": [
+                "diagnostics/source_data/interval_diagnostics.csv",
+                *(f"ranking/fold_{fold}_learned.pt" for fold in range(5)),
+            ],
+            "missing": [
+                "field_recovery/recovery_probabilities_non_llm.npz",
+                "field_recovery/recovery_results_non_llm.json",
+            ],
+        }
+        for stage, paths in required.items():
+            for path in paths:
+                if not (outputs / path).is_file():
+                    parser.error(
+                        f"Missing outputs/{path}. Run python reproduce.py {stage} first."
+                    )
+        import torch
+
+        if not torch.cuda.is_available():
+            parser.error(
+                "RQ3 embeddings require CUDA. See docs/experiments.md#missing-fields"
+            )
+        for package in ("transformers", "sentence_transformers", "huggingface_hub"):
+            if find_spec(package) is None:
+                parser.error(
+                    f"Missing {package}. See docs/experiments.md#missing-fields"
+                )
     prepare()
-    def analysis(name, *options):
-        run(ANALYSIS / (name + ".py"), *options)
     if args.stage == "smoke":
-        analysis("nested_cv", "--smoke-fold", "0", "--output-dir", "outputs/smoke")
+        run("train", "--smoke-fold", "0", "--output-dir", "outputs/smoke")
         return
     if args.stage == "train":
-        analysis("nested_cv")
+        run("train")
         return
-    if not (ROOT / "study/experiments/results/lampp_v1_nested_converged/nested_results.json").is_file():
+    if not (ROOT / "outputs/cross_validation/nested_results.json").is_file():
         parser.error("Run python reproduce.py train first.")
     if args.stage == "baselines":
-        analysis("feature_baseline", "--secondary-results", "reference/window.json")
-        analysis("transformer_baseline")
+        run(
+            "ar_mpp.models.feature_mtpp", "--secondary-results", "reference/window.json"
+        )
+        run("ar_mpp.models.transformer_mtpp")
     elif args.stage == "diagnostics":
-        analysis("forecast_diagnostics", "--compute-only")
-        run(REVISION / "behavioural_analysis.py")
-        run(REVISION / "ranking_extension.py")
+        run("ar_mpp.evaluation.diagnostics", "--compute-only")
+        run("experiments.behavior")
+        run("experiments.ranking")
     elif args.stage == "controls":
-        for name in ("likelihood_diagnostics", "fixed_decay", "placebo_tests", "type_only"):
-            analysis(name)
+        for name in (
+            "ar_mpp.evaluation.likelihood",
+            "experiments.fixed_decay",
+            "experiments.placebo",
+            "experiments.type_only",
+        ):
+            run(name)
     elif args.stage == "missing":
-        analysis("field_recovery", "--stage", "non_llm",
-                 "--output-dir", "study/revision/experiments/results/recovery_fixed",
-                 "--protocol", "docs/experiments.md", "--implementation-note", "docs/data.md")
+        run(
+            "ar_mpp.missing_fields.imputation",
+            "--stage",
+            "non_llm",
+            "--output-dir",
+            "outputs/field_recovery",
+            "--protocol",
+            "docs/experiments.md",
+            "--implementation-note",
+            "docs/data.md",
+        )
     elif args.stage == "embeddings":
         for model in ("generic", "jina_v3", "qwen3_4b"):
-            run(REVISION / "rebuild_corrected_embeddings.py", "--model", model)
-        run(REVISION / "fit_corrected_embedding_heads.py", "--model", "generic_qwen",
-            "--model", "jina_v3", "--model", "qwen3_4b")
-        run(REVISION / "reevaluate_missing_fields.py")
+            run("experiments.encode_fields", "--model", model)
+        run(
+            "experiments.fit_embedding_heads",
+            "--model",
+            "generic_qwen",
+            "--model",
+            "jina_v3",
+            "--model",
+            "qwen3_4b",
+        )
+        run("experiments.missing_fields")
 
 
 if __name__ == "__main__":

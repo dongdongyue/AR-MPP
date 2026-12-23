@@ -5,14 +5,26 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12', '3.13']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: ${{ matrix.python-version }}
           cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            pyproject.toml
       - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install -e .
+      - run: python -m pip check
       - run: python -m unittest discover -s tests
-      - run: python demo.py
+      - run: python train.py --self-check
+      - run: python examples/demo.py
       - run: python figures.py
+      - name: Check imports outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: python -c "from ar_mpp.models import ARMPP; from ar_mpp.data import build_sequences; from ar_mpp.training import fit_for_epochs"

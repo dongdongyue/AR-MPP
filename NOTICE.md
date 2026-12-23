@@ -4,7 +4,7 @@
 
 Copyright (c) 2026 The AR-MPP Authors
 
-The [MIT License](LICENSE) covers the original AR-MPP source code, accompanying documentation and synthetic example in [data/example.json](data/example.json).
+The [MIT License](LICENSE) covers the original AR-MPP source code, accompanying documentation and synthetic example in [examples/example.json](examples/example.json).
 
 ## LBS-IntentBench
 

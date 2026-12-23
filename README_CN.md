@@ -25,18 +25,17 @@
   <a href="#快速开始"><img src="assets/badge-python.png" alt="Python 3.11–3.13" height="18"></a>
   <a href="LICENSE"><img src="assets/badge-license.png" alt="代码采用 MIT 许可" height="18"></a>
   <a href="docs/data.md"><img src="assets/badge-data.png" alt="LBS-IntentBench 数据说明" height="18"></a>
+  <a href="https://github.com/dongdongyue/AR-MPP/actions/workflows/check.yml"><img src="https://github.com/dongdongyue/AR-MPP/actions/workflows/check.yml/badge.svg?branch=main" alt="CPU checks" height="18"></a>
 </p>
 
 <p align="center">
   <a href="README.md">English</a> · <strong>简体中文</strong><br>
-  <a href="#快速开始">快速开始</a> · <a href="#方法原理">方法原理</a> · <a href="#实验结果">实验结果</a> · <a href="#引用论文">引用论文</a>
+  <a href="#快速开始">快速开始</a> · <a href="#方法原理">方法原理</a> · <a href="#实验结果">实验结果</a> · <a href="#复现论文主结果">实验复现</a> · <a href="#引用论文">引用论文</a>
 </p>
 
-**在已有出行规律的基础上，数字动作能否进一步提高下一次停留的预测精度？**
+**AR-MPP** 是一种带标记时间点过程模型，结合历史停留和数字动作，联合预测下一次停留的开始时间和目的地。
 
-一位出行者搜索了商场 B，却先去了咖啡店 C。离开咖啡店后，他又查了去商场的路线。**下一次停留会在何时、何地开始？**
-
-AR-MPP 结合历史停留和数字动作进行预测。搜索或查询路线能提供出行意图的线索，却不能保证出行者一定会去那里。模型分别考虑每个动作指向的地点，以及该动作发生后经过了多久。
+一位出行者搜索了商场 B，却先去了咖啡店 C。离开 C 后，他又查了去 B 的路线。**这次查询会改变下一站的预测吗？** 每个动作都为特定地点提供一条线索，线索的强弱随时间变化。
 
 [![模拟出行过程。查询去商场的路线后，模型预测的首选地点从家 A 变为商场 B。](assets/demo.gif)](assets/city/journey.mp4)
 
@@ -44,11 +43,13 @@ AR-MPP 结合历史停留和数字动作进行预测。搜索或查询路线能�
 
 ## 快速开始
 
-在仓库根目录下，使用 Python 3.11–3.13 运行以下命令。示例使用 36 条合成出行历史在 CPU 上拟合模型。安装依赖后即可离线运行，无需下载原始数据集。
+使用 Python 3.11–3.13。示例使用 36 条合成出行历史，安装依赖后即可在 CPU 上离线运行。已有本地仓库时，直接在仓库根目录运行最后两行。
 
 ```bash
-pip install -r requirements.txt
-python demo.py
+git clone https://github.com/dongdongyue/AR-MPP.git
+cd AR-MPP
+python -m pip install -r requirements.txt
+python examples/demo.py
 ```
 
 [中文运行指南](docs/quickstart-zh.md) · [环境配置与示例输入](docs/data.md)
@@ -72,7 +73,7 @@ python reproduce.py prepare
 python evaluate.py
 ```
 
-第一条命令在本地缺少数据时，从 [LBS-IntentBench](https://github.com/lbs-researcher/LBS-IntentBench) 下载论文所用版本的 Task 3 数据（约 37 MB，[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)），校验 SHA-256，恢复用户划分并构建预测区间。已有文件会重新校验，不会覆盖。第二条命令按论文选定的超参数重新拟合两个模型，结果保存至 `outputs/refit.json`。
+第一条命令在本地缺少数据时，从 [LBS-IntentBench](https://github.com/lbs-researcher/LBS-IntentBench) 下载论文所用版本的 Task 3 数据（约 37 MB，[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)），校验 SHA-256，恢复用户划分并构建预测区间。已有文件会重新校验，不会覆盖。第二条命令按论文选定的超参数重新拟合 Routine-MTPP 和 AR-MPP，结果保存至 `outputs/refit.json`。
 
 [中文复现说明](docs/quickstart-zh.md) · [完整实验流程](docs/experiments.md)
 
@@ -95,7 +96,15 @@ $$
 
 将各候选地点的强度相加，得到下一次停留开始的总强度。**给定停留开始时刻**，每个地点的强度占总强度的比例就是该地点的条件概率。
 
-[论文框架图与模型细节](docs/method.md)
+在其他项目中复用模型时，先在仓库根目录运行 `python -m pip install -e .`。
+
+```python
+from ar_mpp.models import ARMPP
+from ar_mpp.data import build_sequences
+from ar_mpp.training import fit_for_epochs
+```
+
+[论文框架图与模型细节](docs/method.md) · [核心模型](ar_mpp/models/ar_mpp.py) · [训练代码](ar_mpp/training/trainer.py) · [代码结构](docs/quickstart-zh.md#代码结构)
 
 ## 实验结果
 
@@ -113,7 +122,9 @@ $$
 - **哪些地点受益最大？** 当动作指向一个在历史停留中从未出现过的地点时，联合 NLL 降幅最大。若既无到访记录，也没有动作指向该地点，则归入 NEW。
 - **预测多远时更有帮助？** 对未来 6 小时内是否开始下一次停留，AR-MPP 给出的概率更准确。24 小时的差异区间跨过零，尚难判断优劣。预测未来 3 天和 7 天时，Routine-MTPP 表现更好。
 
-[复现实验](docs/experiments.md) · [数据与划分](docs/data.md) · [中文实验图表](docs/results.md#中文实验图表) · [缺失字段评估与修正说明](docs/results.md#missing-fields)
+**缺失字段（RQ3）**　完整评估需使用 CUDA。论文值与修正后的存档值见[中文说明](docs/quickstart-zh.md#缺失字段评估)。
+
+[复现实验](docs/experiments.md) · [数据与划分](docs/data.md) · [中文实验图表](docs/results.md#中文实验图表)
 
 ## 引用论文
 
