@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+license: MIT
+message: "Please cite the accompanying article when using this code."
+title: "AR-MPP: Action-Realization Mobility Point Process"
+authors:
+  - family-names: Cun
+    given-names: Dongyue
+  - family-names: Yan
+    given-names: Yu
+  - family-names: Gu
+    given-names: Ziyuan
+  - family-names: Liu
+    given-names: Zhiyuan
+preferred-citation:
+  type: article
+  title: "Do digital actions improve next-stay prediction beyond mobility routines? An action-realization mobility point process"
+  authors:
+    - family-names: Cun
+      given-names: Dongyue
+    - family-names: Yan
+      given-names: Yu
+    - family-names: Gu
+      given-names: Ziyuan
+    - family-names: Liu
+      given-names: Zhiyuan
+  journal: Travel Behaviour and Society
+  volume: 47
+  year: 2027
+  start: 101461
+  doi: 10.1016/j.tbs.2026.101461

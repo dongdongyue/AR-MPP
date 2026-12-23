@@ -1,0 +1,922 @@
+{
+  "missing_rate_sensitivity": {
+    "target_category": {
+      "rates": [
+        {
+          "missing_rate": 0.0,
+          "mean_user_joint_nll": {
+            "full_information": 3.7938298660147165,
+            "generic_qwen": 3.7938298660147165,
+            "jina_v3": 3.7938298660147165,
+            "missing_field": 3.7938298660147165,
+            "numeric_logistic": 3.7938298660147165,
+            "prior": 3.7938298660147165,
+            "qwen3_4b": 3.7938298660147165,
+            "structured_hash": 3.7938298660147165,
+            "tfidf": 3.7938298660147165
+          },
+          "comparisons_minus_full": {
+            "generic_qwen": {
+              "users": 781,
+              "mean_difference": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "win_fraction": 0.0
+            },
+            "jina_v3": {
+              "users": 781,
+              "mean_difference": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "win_fraction": 0.0
+            },
+            "missing_field": {
+              "users": 781,
+              "mean_difference": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "win_fraction": 0.0
+            },
+            "numeric_logistic": {
+              "users": 781,
+              "mean_difference": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "win_fraction": 0.0
+            },
+            "prior": {
+              "users": 781,
+              "mean_difference": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "win_fraction": 0.0
+            },
+            "qwen3_4b": {
+              "users": 781,
+              "mean_difference": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "win_fraction": 0.0
+            },
+            "structured_hash": {
+              "users": 781,
+              "mean_difference": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "win_fraction": 0.0
+            },
+            "tfidf": {
+              "users": 781,
+              "mean_difference": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "win_fraction": 0.0
+            }
+          }
+        },
+        {
+          "missing_rate": 0.1,
+          "mean_user_joint_nll": {
+            "full_information": 3.7938298660147165,
+            "generic_qwen": 3.7979631941116,
+            "jina_v3": 3.797921369827172,
+            "missing_field": 3.798329717380258,
+            "numeric_logistic": 3.7980829435164574,
+            "prior": 3.798089763475999,
+            "qwen3_4b": 3.7980189085642135,
+            "structured_hash": 3.7980101396565913,
+            "tfidf": 3.797840952695091
+          },
+          "comparisons_minus_full": {
+            "generic_qwen": {
+              "users": 781,
+              "mean_difference": 0.004133328096884939,
+              "ci_lower": 0.0024766961064224668,
+              "ci_upper": 0.006302503595058629,
+              "win_fraction": 0.3687580025608195
+            },
+            "jina_v3": {
+              "users": 781,
+              "mean_difference": 0.0040915038124581405,
+              "ci_lower": 0.0024778133063903056,
+              "ci_upper": 0.0061546546566007216,
+              "win_fraction": 0.3687580025608195
+            },
+            "missing_field": {
+              "users": 781,
+              "mean_difference": 0.004499851365536663,
+              "ci_lower": 0.002843445121567381,
+              "ci_upper": 0.006666369634925693,
+              "win_fraction": 0.4007682458386684
+            },
+            "numeric_logistic": {
+              "users": 781,
+              "mean_difference": 0.004253077501743046,
+              "ci_lower": 0.002562952312389366,
+              "ci_upper": 0.006502310070101379,
+              "win_fraction": 0.38412291933418696
+            },
+            "prior": {
+              "users": 781,
+              "mean_difference": 0.004259897461276524,
+              "ci_lower": 0.002561799958019548,
+              "ci_upper": 0.006517539982686938,
+              "win_fraction": 0.38412291933418696
+            },
+            "qwen3_4b": {
+              "users": 781,
+              "mean_difference": 0.004189042549498539,
+              "ci_lower": 0.002515517340478272,
+              "ci_upper": 0.006339905553983461,
+              "win_fraction": 0.36235595390524966
+            },
+            "structured_hash": {
+              "users": 781,
+              "mean_difference": 0.004180273641878365,
+              "ci_lower": 0.0025329021924849664,
+              "ci_upper": 0.006266629442790845,
+              "win_fraction": 0.3866837387964149
+            },
+            "tfidf": {
+              "users": 781,
+              "mean_difference": 0.004011086680376287,
+              "ci_lower": 0.0023879366550395,
+              "ci_upper": 0.006041114111908101,
+              "win_fraction": 0.3866837387964149
+            }
+          }
+        },
+        {
+          "missing_rate": 0.25,
+          "mean_user_joint_nll": {
+            "full_information": 3.7938298660147165,
+            "generic_qwen": 3.805047914646718,
+            "jina_v3": 3.8049946191700608,
+            "missing_field": 3.805382806825302,
+            "numeric_logistic": 3.8051403151262417,
+            "prior": 3.8052800255967214,
+            "qwen3_4b": 3.805046941016591,
+            "structured_hash": 3.804869516818911,
+            "tfidf": 3.804655235123296
+          },
+          "comparisons_minus_full": {
+            "generic_qwen": {
+              "users": 781,
+              "mean_difference": 0.011218048632003938,
+              "ci_lower": 0.008185700146237972,
+              "ci_upper": 0.01532345981903487,
+              "win_fraction": 0.34571062740076824
+            },
+            "jina_v3": {
+              "users": 781,
+              "mean_difference": 0.011164753155348274,
+              "ci_lower": 0.008204123287991487,
+              "ci_upper": 0.01515107049048171,
+              "win_fraction": 0.35979513444302175
+            },
+            "missing_field": {
+              "users": 781,
+              "mean_difference": 0.01155294081059261,
+              "ci_lower": 0.008594573199915499,
+              "ci_upper": 0.015497517917794608,
+              "win_fraction": 0.353393085787452
+            },
+            "numeric_logistic": {
+              "users": 781,
+              "mean_difference": 0.011310449111530252,
+              "ci_lower": 0.008233041869872521,
+              "ci_upper": 0.015315882181111217,
+              "win_fraction": 0.3687580025608195
+            },
+            "prior": {
+              "users": 781,
+              "mean_difference": 0.011450159582007999,
+              "ci_lower": 0.008378577752993737,
+              "ci_upper": 0.01564146100172931,
+              "win_fraction": 0.35723431498079383
+            },
+            "qwen3_4b": {
+              "users": 781,
+              "mean_difference": 0.011217075001873697,
+              "ci_lower": 0.008266137213302391,
+              "ci_upper": 0.015308954319779784,
+              "win_fraction": 0.353393085787452
+            },
+            "structured_hash": {
+              "users": 781,
+              "mean_difference": 0.01103965080419403,
+              "ci_lower": 0.008109435150235737,
+              "ci_upper": 0.014857674720117668,
+              "win_fraction": 0.36235595390524966
+            },
+            "tfidf": {
+              "users": 781,
+              "mean_difference": 0.01082536910858462,
+              "ci_lower": 0.00797248207506759,
+              "ci_upper": 0.014719189430109922,
+              "win_fraction": 0.3585147247119078
+            }
+          }
+        },
+        {
+          "missing_rate": 0.5,
+          "mean_user_joint_nll": {
+            "full_information": 3.7938298660147165,
+            "generic_qwen": 3.8152792284569887,
+            "jina_v3": 3.8151726761130695,
+            "missing_field": 3.8156774982677524,
+            "numeric_logistic": 3.815195220502492,
+            "prior": 3.8155415184202286,
+            "qwen3_4b": 3.8151090894113406,
+            "structured_hash": 3.8147088458580165,
+            "tfidf": 3.8146592029831363
+          },
+          "comparisons_minus_full": {
+            "generic_qwen": {
+              "users": 781,
+              "mean_difference": 0.02144936244226646,
+              "ci_lower": 0.016482323174436004,
+              "ci_upper": 0.02722707550276286,
+              "win_fraction": 0.3072983354673495
+            },
+            "jina_v3": {
+              "users": 781,
+              "mean_difference": 0.021342810098351827,
+              "ci_lower": 0.016480697916133286,
+              "ci_upper": 0.027026160251140977,
+              "win_fraction": 0.3060179257362356
+            },
+            "missing_field": {
+              "users": 781,
+              "mean_difference": 0.0218476322530392,
+              "ci_lower": 0.01706649096858412,
+              "ci_upper": 0.02743358337650118,
+              "win_fraction": 0.2919334186939821
+            },
+            "numeric_logistic": {
+              "users": 781,
+              "mean_difference": 0.02136535448777683,
+              "ci_lower": 0.016487930621594753,
+              "ci_upper": 0.026976666535122824,
+              "win_fraction": 0.30985915492957744
+            },
+            "prior": {
+              "users": 781,
+              "mean_difference": 0.02171165240551465,
+              "ci_lower": 0.016733568416255822,
+              "ci_upper": 0.027491900199428154,
+              "win_fraction": 0.31241997439180536
+            },
+            "qwen3_4b": {
+              "users": 781,
+              "mean_difference": 0.021279223396622863,
+              "ci_lower": 0.016384559736391673,
+              "ci_upper": 0.02694578079155088,
+              "win_fraction": 0.30985915492957744
+            },
+            "structured_hash": {
+              "users": 781,
+              "mean_difference": 0.02087897984330774,
+              "ci_lower": 0.0161445361984495,
+              "ci_upper": 0.02625398983262573,
+              "win_fraction": 0.31241997439180536
+            },
+            "tfidf": {
+              "users": 781,
+              "mean_difference": 0.020829336968419924,
+              "ci_lower": 0.016105368025518364,
+              "ci_upper": 0.0263533160477764,
+              "win_fraction": 0.3034571062740077
+            }
+          }
+        },
+        {
+          "missing_rate": 0.75,
+          "mean_user_joint_nll": {
+            "full_information": 3.7938298660147165,
+            "generic_qwen": 3.824948126977166,
+            "jina_v3": 3.824816608234485,
+            "missing_field": 3.8259283197327316,
+            "numeric_logistic": 3.824528950485056,
+            "prior": 3.8253046460648736,
+            "qwen3_4b": 3.8247168756085457,
+            "structured_hash": 3.824216269846679,
+            "tfidf": 3.824039441747882
+          },
+          "comparisons_minus_full": {
+            "generic_qwen": {
+              "users": 781,
+              "mean_difference": 0.03111826096244796,
+              "ci_lower": 0.02471920045946632,
+              "ci_upper": 0.03858319810269923,
+              "win_fraction": 0.28681177976952626
+            },
+            "jina_v3": {
+              "users": 781,
+              "mean_difference": 0.030986742219765186,
+              "ci_lower": 0.024699888232236487,
+              "ci_upper": 0.03831109522414646,
+              "win_fraction": 0.2893725992317542
+            },
+            "missing_field": {
+              "users": 781,
+              "mean_difference": 0.03209845371801163,
+              "ci_lower": 0.025830938560153834,
+              "ci_upper": 0.03900813888258268,
+              "win_fraction": 0.26504481434058896
+            },
+            "numeric_logistic": {
+              "users": 781,
+              "mean_difference": 0.03069908447033763,
+              "ci_lower": 0.024340660830334877,
+              "ci_upper": 0.037968851605080206,
+              "win_fraction": 0.28297055057618437
+            },
+            "prior": {
+              "users": 781,
+              "mean_difference": 0.03147478005015926,
+              "ci_lower": 0.02504931570413158,
+              "ci_upper": 0.03883856890833118,
+              "win_fraction": 0.28681177976952626
+            },
+            "qwen3_4b": {
+              "users": 781,
+              "mean_difference": 0.030887009593827966,
+              "ci_lower": 0.0246279903260222,
+              "ci_upper": 0.038268177072740626,
+              "win_fraction": 0.2906530089628681
+            },
+            "structured_hash": {
+              "users": 781,
+              "mean_difference": 0.030386403831964934,
+              "ci_lower": 0.024080202617916036,
+              "ci_upper": 0.037572708532490916,
+              "win_fraction": 0.2855313700384123
+            },
+            "tfidf": {
+              "users": 781,
+              "mean_difference": 0.030209575733161517,
+              "ci_lower": 0.024167464201067967,
+              "ci_upper": 0.03733754326635864,
+              "win_fraction": 0.2880921895006402
+            }
+          }
+        },
+        {
+          "missing_rate": 1.0,
+          "mean_user_joint_nll": {
+            "full_information": 3.7938298660147165,
+            "generic_qwen": 3.836077604407245,
+            "generic_qwen_hard": 3.8782291869380106,
+            "jina_v3": 3.8360098251014487,
+            "missing_field": 3.837637615190404,
+            "numeric_logistic": 3.835207536381808,
+            "prior": 3.8365757973981514,
+            "qwen3_4b": 3.8358557558365898,
+            "structured_hash": 3.8348017501214002,
+            "tfidf": 3.834893588919385
+          },
+          "comparisons_minus_full": {
+            "generic_qwen": {
+              "users": 781,
+              "mean_difference": 0.04224773839253136,
+              "ci_lower": 0.033486556784375926,
+              "ci_upper": 0.052147341044624734,
+              "win_fraction": 0.26888604353393086
+            },
+            "generic_qwen_hard": {
+              "users": 781,
+              "mean_difference": 0.08439932092329679,
+              "ci_lower": 0.0702583397574004,
+              "ci_upper": 0.0994809261781952,
+              "win_fraction": 0.25480153649167736
+            },
+            "jina_v3": {
+              "users": 781,
+              "mean_difference": 0.04217995908673458,
+              "ci_lower": 0.03329039912138102,
+              "ci_upper": 0.051995367646662065,
+              "win_fraction": 0.26888604353393086
+            },
+            "missing_field": {
+              "users": 781,
+              "mean_difference": 0.043807749175691,
+              "ci_lower": 0.03550342091627062,
+              "ci_upper": 0.05306334562034247,
+              "win_fraction": 0.23815620998719592
+            },
+            "numeric_logistic": {
+              "users": 781,
+              "mean_difference": 0.04137767036709336,
+              "ci_lower": 0.032765061382747686,
+              "ci_upper": 0.05096578360892917,
+              "win_fraction": 0.2765685019206146
+            },
+            "prior": {
+              "users": 781,
+              "mean_difference": 0.0427459313834364,
+              "ci_lower": 0.0339369097009531,
+              "ci_upper": 0.05264605837846012,
+              "win_fraction": 0.26248399487836105
+            },
+            "qwen3_4b": {
+              "users": 781,
+              "mean_difference": 0.04202588982187701,
+              "ci_lower": 0.0333122182083392,
+              "ci_upper": 0.051900864214915375,
+              "win_fraction": 0.2752880921895006
+            },
+            "structured_hash": {
+              "users": 781,
+              "mean_difference": 0.040971884106682344,
+              "ci_lower": 0.03238677388731871,
+              "ci_upper": 0.050506832751829635,
+              "win_fraction": 0.26376440460947503
+            },
+            "tfidf": {
+              "users": 781,
+              "mean_difference": 0.041063722904670856,
+              "ci_lower": 0.03262010727152106,
+              "ci_upper": 0.050599780273021325,
+              "win_fraction": 0.2586427656850192
+            }
+          }
+        }
+      ],
+      "original_simple_comparator": "tfidf"
+    },
+    "action_type": {
+      "rates": [
+        {
+          "missing_rate": 0.0,
+          "mean_user_joint_nll": {
+            "full_information": 3.7938298657031444,
+            "generic_qwen": 3.7938298657031444,
+            "jina_v3": 3.7938298657031444,
+            "missing_field": 3.7938298657031444,
+            "numeric_logistic": 3.7938298657031444,
+            "prior": 3.7938298657031444,
+            "qwen3_4b": 3.7938298657031444,
+            "structured_hash": 3.7938298657031444,
+            "tfidf": 3.7938298657031444
+          },
+          "comparisons_minus_full": {
+            "generic_qwen": {
+              "users": 781,
+              "mean_difference": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "win_fraction": 0.0
+            },
+            "jina_v3": {
+              "users": 781,
+              "mean_difference": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "win_fraction": 0.0
+            },
+            "missing_field": {
+              "users": 781,
+              "mean_difference": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "win_fraction": 0.0
+            },
+            "numeric_logistic": {
+              "users": 781,
+              "mean_difference": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "win_fraction": 0.0
+            },
+            "prior": {
+              "users": 781,
+              "mean_difference": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "win_fraction": 0.0
+            },
+            "qwen3_4b": {
+              "users": 781,
+              "mean_difference": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "win_fraction": 0.0
+            },
+            "structured_hash": {
+              "users": 781,
+              "mean_difference": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "win_fraction": 0.0
+            },
+            "tfidf": {
+              "users": 781,
+              "mean_difference": 0.0,
+              "ci_lower": 0.0,
+              "ci_upper": 0.0,
+              "win_fraction": 0.0
+            }
+          }
+        },
+        {
+          "missing_rate": 0.1,
+          "mean_user_joint_nll": {
+            "full_information": 3.7938298657031444,
+            "generic_qwen": 3.805103470136447,
+            "jina_v3": 3.804365097995233,
+            "missing_field": 3.8154005151806887,
+            "numeric_logistic": 3.7949656902354283,
+            "prior": 3.8054703646349637,
+            "qwen3_4b": 3.8046082254938645,
+            "structured_hash": 3.7931137779099346,
+            "tfidf": 3.805368868400352
+          },
+          "comparisons_minus_full": {
+            "generic_qwen": {
+              "users": 781,
+              "mean_difference": 0.01127360443330214,
+              "ci_lower": 0.006925689483958312,
+              "ci_upper": 0.01595192522346638,
+              "win_fraction": 0.3418693982074264
+            },
+            "jina_v3": {
+              "users": 781,
+              "mean_difference": 0.010535232292090678,
+              "ci_lower": 0.006372767101090303,
+              "ci_upper": 0.015158557097436517,
+              "win_fraction": 0.33418693982074266
+            },
+            "missing_field": {
+              "users": 781,
+              "mean_difference": 0.02157064947754932,
+              "ci_lower": 0.015331729589797253,
+              "ci_upper": 0.028578855514814434,
+              "win_fraction": 0.42509603072983354
+            },
+            "numeric_logistic": {
+              "users": 781,
+              "mean_difference": 0.0011358245322816195,
+              "ci_lower": -0.0012705397118755546,
+              "ci_upper": 0.0036727721853746518,
+              "win_fraction": 0.4020486555697823
+            },
+            "prior": {
+              "users": 781,
+              "mean_difference": 0.01164049893182003,
+              "ci_lower": 0.007157582960856822,
+              "ci_upper": 0.016464304879339045,
+              "win_fraction": 0.352112676056338
+            },
+            "qwen3_4b": {
+              "users": 781,
+              "mean_difference": 0.010778359790719458,
+              "ci_lower": 0.006162745771358161,
+              "ci_upper": 0.015484817802315913,
+              "win_fraction": 0.3495518565941101
+            },
+            "structured_hash": {
+              "users": 781,
+              "mean_difference": -0.0007160877932160989,
+              "ci_lower": -0.0017039559167176866,
+              "ci_upper": 0.0001043837026025327,
+              "win_fraction": 0.48911651728553135
+            },
+            "tfidf": {
+              "users": 781,
+              "mean_difference": 0.011539002697209456,
+              "ci_lower": 0.007133340760754034,
+              "ci_upper": 0.016285027390299123,
+              "win_fraction": 0.3508322663252241
+            }
+          }
+        },
+        {
+          "missing_rate": 0.25,
+          "mean_user_joint_nll": {
+            "full_information": 3.7938298657031444,
+            "generic_qwen": 3.8188599396156406,
+            "jina_v3": 3.8176257587351192,
+            "missing_field": 3.8387885789480114,
+            "numeric_logistic": 3.796554852150567,
+            "prior": 3.8194196946637744,
+            "qwen3_4b": 3.8195050872262035,
+            "structured_hash": 3.7928991107856223,
+            "tfidf": 3.819003493191372
+          },
+          "comparisons_minus_full": {
+            "generic_qwen": {
+              "users": 781,
+              "mean_difference": 0.0250300739124922,
+              "ci_lower": 0.017322943374753607,
+              "ci_upper": 0.03316144472224771,
+              "win_fraction": 0.30985915492957744
+            },
+            "jina_v3": {
+              "users": 781,
+              "mean_difference": 0.023795893031975202,
+              "ci_lower": 0.016317758278830877,
+              "ci_upper": 0.03168641597814122,
+              "win_fraction": 0.30985915492957744
+            },
+            "missing_field": {
+              "users": 781,
+              "mean_difference": 0.0449587132448632,
+              "ci_lower": 0.03450499724439255,
+              "ci_upper": 0.05672255784510918,
+              "win_fraction": 0.3674775928297055
+            },
+            "numeric_logistic": {
+              "users": 781,
+              "mean_difference": 0.002724986447425946,
+              "ci_lower": -0.0008334597986283394,
+              "ci_upper": 0.006499670631444999,
+              "win_fraction": 0.4225352112676056
+            },
+            "prior": {
+              "users": 781,
+              "mean_difference": 0.025589828960624787,
+              "ci_lower": 0.01802826461715783,
+              "ci_upper": 0.03392363122325272,
+              "win_fraction": 0.323943661971831
+            },
+            "qwen3_4b": {
+              "users": 781,
+              "mean_difference": 0.025675221523056985,
+              "ci_lower": 0.017863080119055717,
+              "ci_upper": 0.03393767817583146,
+              "win_fraction": 0.30217669654289375
+            },
+            "structured_hash": {
+              "users": 781,
+              "mean_difference": -0.0009307549175213571,
+              "ci_lower": -0.001904923135324666,
+              "ci_upper": -2.6454709008945444e-05,
+              "win_fraction": 0.5326504481434059
+            },
+            "tfidf": {
+              "users": 781,
+              "mean_difference": 0.025173627488225374,
+              "ci_lower": 0.017533417777512664,
+              "ci_upper": 0.03348484962035832,
+              "win_fraction": 0.30217669654289375
+            }
+          }
+        },
+        {
+          "missing_rate": 0.5,
+          "mean_user_joint_nll": {
+            "full_information": 3.7938298657031444,
+            "generic_qwen": 3.8449029693990777,
+            "jina_v3": 3.8423479354368486,
+            "missing_field": 3.886344732395275,
+            "numeric_logistic": 3.8005500706823048,
+            "prior": 3.8454171447630623,
+            "qwen3_4b": 3.8477305468407135,
+            "structured_hash": 3.7927326022862022,
+            "tfidf": 3.8466373557458717
+          },
+          "comparisons_minus_full": {
+            "generic_qwen": {
+              "users": 781,
+              "mean_difference": 0.05107310369592816,
+              "ci_lower": 0.03951016331003245,
+              "ci_upper": 0.06417101731607537,
+              "win_fraction": 0.27784891165172854
+            },
+            "jina_v3": {
+              "users": 781,
+              "mean_difference": 0.048518069733704185,
+              "ci_lower": 0.03762645417279385,
+              "ci_upper": 0.06084972181776583,
+              "win_fraction": 0.28297055057618437
+            },
+            "missing_field": {
+              "users": 781,
+              "mean_difference": 0.09251486669213253,
+              "ci_lower": 0.07691264761293308,
+              "ci_upper": 0.10991056506083523,
+              "win_fraction": 0.3072983354673495
+            },
+            "numeric_logistic": {
+              "users": 781,
+              "mean_difference": 0.006720204979163339,
+              "ci_lower": 0.0012241258217766382,
+              "ci_upper": 0.01232826786393915,
+              "win_fraction": 0.4020486555697823
+            },
+            "prior": {
+              "users": 781,
+              "mean_difference": 0.05158727905991871,
+              "ci_lower": 0.040309573465157574,
+              "ci_upper": 0.06453515915803165,
+              "win_fraction": 0.2880921895006402
+            },
+            "qwen3_4b": {
+              "users": 781,
+              "mean_difference": 0.05390068113756655,
+              "ci_lower": 0.042175051253556514,
+              "ci_upper": 0.06711297745108519,
+              "win_fraction": 0.26888604353393086
+            },
+            "structured_hash": {
+              "users": 781,
+              "mean_difference": -0.0010972634169462644,
+              "ci_lower": -0.0027505979284693565,
+              "ci_upper": 0.00039614440960027315,
+              "win_fraction": 0.5544174135723432
+            },
+            "tfidf": {
+              "users": 781,
+              "mean_difference": 0.052807490042731706,
+              "ci_lower": 0.04138935003725578,
+              "ci_upper": 0.06567897926227093,
+              "win_fraction": 0.28425096030729835
+            }
+          }
+        },
+        {
+          "missing_rate": 0.75,
+          "mean_user_joint_nll": {
+            "full_information": 3.7938298657031444,
+            "generic_qwen": 3.874393657064697,
+            "jina_v3": 3.8706578272292833,
+            "missing_field": 3.958760782310737,
+            "numeric_logistic": 3.8037265406646803,
+            "prior": 3.8741631597739503,
+            "qwen3_4b": 3.8772139569958948,
+            "structured_hash": 3.7918880436127314,
+            "tfidf": 3.877900639169214
+          },
+          "comparisons_minus_full": {
+            "generic_qwen": {
+              "users": 781,
+              "mean_difference": 0.08056379136155008,
+              "ci_lower": 0.06379195825835351,
+              "ci_upper": 0.09848340027687219,
+              "win_fraction": 0.2676056338028169
+            },
+            "jina_v3": {
+              "users": 781,
+              "mean_difference": 0.07682796152614206,
+              "ci_lower": 0.06021005324398307,
+              "ci_upper": 0.09374347073204298,
+              "win_fraction": 0.26888604353393086
+            },
+            "missing_field": {
+              "users": 781,
+              "mean_difference": 0.16493091660758985,
+              "ci_lower": 0.14018832155332445,
+              "ci_upper": 0.1892998049147848,
+              "win_fraction": 0.23943661971830985
+            },
+            "numeric_logistic": {
+              "users": 781,
+              "mean_difference": 0.009896674961533895,
+              "ci_lower": 0.003045136548882613,
+              "ci_upper": 0.016960578616868144,
+              "win_fraction": 0.4058898847631242
+            },
+            "prior": {
+              "users": 781,
+              "mean_difference": 0.0803332940708046,
+              "ci_lower": 0.06341466627464991,
+              "ci_upper": 0.09725877766493055,
+              "win_fraction": 0.27784891165172854
+            },
+            "qwen3_4b": {
+              "users": 781,
+              "mean_difference": 0.08338409129274797,
+              "ci_lower": 0.06622332023245658,
+              "ci_upper": 0.10075441406680269,
+              "win_fraction": 0.25480153649167736
+            },
+            "structured_hash": {
+              "users": 781,
+              "mean_difference": -0.0019418220904145252,
+              "ci_lower": -0.0038932297727906524,
+              "ci_upper": -8.255732095356345e-05,
+              "win_fraction": 0.5454545454545454
+            },
+            "tfidf": {
+              "users": 781,
+              "mean_difference": 0.08407077346607093,
+              "ci_lower": 0.06668395697538276,
+              "ci_upper": 0.10277385266933625,
+              "win_fraction": 0.26376440460947503
+            }
+          }
+        },
+        {
+          "missing_rate": 1.0,
+          "mean_user_joint_nll": {
+            "full_information": 3.7938298657031444,
+            "generic_qwen": 3.893747501557412,
+            "generic_qwen_hard": 4.01414101429536,
+            "jina_v3": 3.889000494161095,
+            "missing_field": 4.012435540661609,
+            "numeric_logistic": 3.806358267911011,
+            "prior": 3.8941753564927426,
+            "qwen3_4b": 3.8967581819309807,
+            "structured_hash": 3.7911647885431705,
+            "tfidf": 3.897364197710665
+          },
+          "comparisons_minus_full": {
+            "generic_qwen": {
+              "users": 781,
+              "mean_difference": 0.09991763585426815,
+              "ci_lower": 0.08098107667889427,
+              "ci_upper": 0.11998625764886113,
+              "win_fraction": 0.22791293213828426
+            },
+            "generic_qwen_hard": {
+              "users": 781,
+              "mean_difference": 0.2203111485922117,
+              "ci_lower": 0.18999205869353844,
+              "ci_upper": 0.2501651450486426,
+              "win_fraction": 0.18950064020486557
+            },
+            "jina_v3": {
+              "users": 781,
+              "mean_difference": 0.09517062845794953,
+              "ci_lower": 0.07683665926860302,
+              "ci_upper": 0.11474770917549568,
+              "win_fraction": 0.24455825864276567
+            },
+            "missing_field": {
+              "users": 781,
+              "mean_difference": 0.2186056749584594,
+              "ci_lower": 0.18984770429233233,
+              "ci_upper": 0.2471742240522792,
+              "win_fraction": 0.20102432778489115
+            },
+            "numeric_logistic": {
+              "users": 781,
+              "mean_difference": 0.01252840220786903,
+              "ci_lower": 0.0049279938783681875,
+              "ci_upper": 0.02028564111944007,
+              "win_fraction": 0.3713188220230474
+            },
+            "prior": {
+              "users": 781,
+              "mean_difference": 0.10034549078960212,
+              "ci_lower": 0.08132196631855748,
+              "ci_upper": 0.12032668552389139,
+              "win_fraction": 0.2560819462227913
+            },
+            "qwen3_4b": {
+              "users": 781,
+              "mean_difference": 0.1029283162278403,
+              "ci_lower": 0.08405486503424668,
+              "ci_upper": 0.12261319294952147,
+              "win_fraction": 0.23943661971830985
+            },
+            "structured_hash": {
+              "users": 781,
+              "mean_difference": -0.0026650771599769263,
+              "ci_lower": -0.004955387547366639,
+              "ci_upper": -0.0005164447722842601,
+              "win_fraction": 0.5531370038412292
+            },
+            "tfidf": {
+              "users": 781,
+              "mean_difference": 0.10353433200751778,
+              "ci_lower": 0.08416079540119242,
+              "ci_upper": 0.12453136251863456,
+              "win_fraction": 0.23431498079385404
+            }
+          }
+        }
+      ],
+      "original_simple_comparator": "structured_hash"
+    }
+  },
+  "hard_vs_marginal": {
+    "target_category": {
+      "mean_user_joint_nll": {
+        "marginal": 3.836077604407247,
+        "argmax": 3.8782291869380123
+      },
+      "marginal_minus_argmax": {
+        "users": 781,
+        "mean_difference": -0.042151582530765404,
+        "ci_lower": -0.05395054157194899,
+        "ci_upper": -0.029756871977940445,
+        "win_fraction": 0.5953905249679897
+      }
+    },
+    "action_type": {
+      "mean_user_joint_nll": {
+        "marginal": 3.8937475015574137,
+        "argmax": 4.014141014295357
+      },
+      "marginal_minus_argmax": {
+        "users": 781,
+        "mean_difference": -0.12039351273794356,
+        "ci_lower": -0.13673095514748312,
+        "ci_upper": -0.1045343001860865,
+        "win_fraction": 0.7848911651728553
+      }
+    }
+  }
+}

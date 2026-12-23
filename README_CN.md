@@ -1,0 +1,133 @@
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark.png">
+  <img src="assets/light.png" alt="AR-MPP — Action-Realization Mobility Point Process" width="363">
+</picture>
+</p>
+
+<p align="center">Action-Realization Mobility Point Process<br><strong>从数字动作到出行预测</strong></p>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/institutions-dark.png">
+  <img src="assets/institutions-light.png" alt="东南大学" width="344">
+</picture>
+</p>
+
+<p align="center">
+  Dongyue&nbsp;Cun&nbsp;·&nbsp;Yu&nbsp;Yan · Ziyuan&nbsp;Gu<sup>*</sup>&nbsp;·&nbsp;Zhiyuan&nbsp;Liu<br>
+  <sub>* 通讯作者</sub>
+</p>
+
+<p align="center">
+  <a href="#引用论文"><img src="assets/badge-paper.png" alt="Travel Behaviour and Society 2027" height="18"></a>
+  <a href="https://doi.org/10.1016/j.tbs.2026.101461"><img src="assets/badge-doi.png" alt="论文全文" height="18"></a>
+  <a href="#快速开始"><img src="assets/badge-python.png" alt="Python 3.11–3.13" height="18"></a>
+  <a href="LICENSE"><img src="assets/badge-license.png" alt="代码采用 MIT 许可" height="18"></a>
+  <a href="docs/data.md"><img src="assets/badge-data.png" alt="LBS-IntentBench 数据说明" height="18"></a>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> · <strong>简体中文</strong><br>
+  <a href="#快速开始">快速开始</a> · <a href="#方法原理">方法原理</a> · <a href="#实验结果">实验结果</a> · <a href="#引用论文">引用论文</a>
+</p>
+
+**在已有出行规律的基础上，数字动作能否进一步提高下一次停留的预测精度？**
+
+一位出行者搜索了商场 B，却先去了咖啡店 C。离开咖啡店后，他又查了去商场的路线。**下一次停留会在何时、何地开始？**
+
+AR-MPP 结合历史停留和数字动作进行预测。搜索或查询路线能提供出行意图的线索，却不能保证出行者一定会去那里。模型分别考虑每个动作指向的地点，以及该动作发生后经过了多久。
+
+[![模拟出行过程。查询去商场的路线后，模型预测的首选地点从家 A 变为商场 B。](assets/demo.gif)](assets/city/journey.mp4)
+
+*模拟出行案例：一次路线查询如何改变下一站预测。* [完整演示（36 秒）](assets/city/journey.mp4)
+
+## 快速开始
+
+在仓库根目录下，使用 Python 3.11–3.13 运行以下命令。示例使用 36 条合成出行历史在 CPU 上拟合模型。安装依赖后即可离线运行，无需下载原始数据集。
+
+```bash
+pip install -r requirements.txt
+python demo.py
+```
+
+[中文运行指南](docs/quickstart-zh.md) · [环境配置与示例输入](docs/data.md)
+
+**09:40 的示例输出**　假设下一次停留此时开始，家 A 和商场 B 哪个更有可能？
+
+| 模型与输入 | A (%) | B (%) |
+|---|---:|---:|
+| Routine-MTPP | **51.6** | 23.6 |
+| AR-MPP · 仅搜索 | **60.4** | 20.4 |
+| AR-MPP · 搜索与路线查询 | 20.7 | **72.8** |
+
+Routine-MTPP 仅依据历史停留进行预测。只加入搜索记录时，AR-MPP 仍将家 A 排在首位。加入路线查询后，商场 B 的预测概率从 **20.4% 升至 72.8%**，超过了家 A。
+
+*表中只列出 A 和 B，其余概率分配给其他候选地点。*
+
+## 方法原理
+
+规律项从离开上一站开始计时。每个动作则从发生时单独计时。到 09:40，出行者离开咖啡店已有 40 分钟，距搜索商场已有 90 分钟，距查询路线只有 28 分钟。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/method-zh-dark.png">
+  <img src="assets/method-zh-light.png" alt="三条曲线在 09:40 的贡献相加，得到商场 B 的总强度。" width="100%">
+</picture>
+
+*原理示意。底部堆叠条表示三项强度贡献之和，各段长度表示贡献大小，不代表目的地概率。*
+
+对于候选地点 $j$，模型将历史停留给出的规律项与所有仍在起作用、且指向该地点的动作贡献相加。
+
+$$
+\lambda_j(t)=\lambda_j^R(t)+\sum_{i\in\mathcal A_t:q_i=j}g_i(t-u_i)
+$$
+
+将各候选地点的强度相加，得到下一次停留开始的总强度。**给定停留开始时刻**，每个地点的强度占总强度的比例就是该地点的条件概率。
+
+[论文框架图与模型细节](docs/method.md)
+
+## 实验结果
+
+我们使用 LBS-IntentBench 中 781 名用户的数据，按用户进行五折交叉验证，在实际观测到的停留开始时刻对候选地点排序。与 Routine-MTPP 相比，**AR-MPP 的目的地 Top-1 准确率提高了 9.11 个百分点**。
+
+| 模型 | 联合 NLL ↓ | Top-1 (%) ↑ |
+|---|---:|---:|
+| Routine-MTPP | 4.304 | 36.02 |
+| Feature-MTPP | 3.950 | 42.52 |
+| Action-Transformer-MTPP | 3.981 | 41.64 |
+| **AR-MPP** | **3.794** | **45.13** |
+
+**联合负对数似然**（NLL）同时评价停留开始时间与目的地的预测。**Brier 分数**衡量模型预测的概率与实际结果之间的均方误差，这里的结果是给定时距内是否开始了下一次停留。两项指标均越低越好。
+
+- **哪些地点受益最大？** 当动作指向一个在历史停留中从未出现过的地点时，联合 NLL 降幅最大。若既无到访记录，也没有动作指向该地点，则归入 NEW。
+- **预测多远时更有帮助？** 对未来 6 小时内是否开始下一次停留，AR-MPP 给出的概率更准确。24 小时的差异区间跨过零，尚难判断优劣。预测未来 3 天和 7 天时，Routine-MTPP 表现更好。
+
+[复现实验](docs/experiments.md) · [数据与划分](docs/data.md) · [中文实验图表](docs/results.md#中文实验图表) · [缺失字段评估与修正说明](docs/results.md#missing-fields)
+
+## 引用论文
+
+[Do digital actions improve next-stay prediction beyond mobility routines? An action-realization mobility point process](https://doi.org/10.1016/j.tbs.2026.101461)
+
+*Travel Behaviour and Society*, 47 (2027), 101461.
+
+<details>
+<summary>展开 BibTeX</summary>
+
+```bibtex
+@article{cun2027digital,
+  author = {Cun, Dongyue and Yan, Yu and Gu, Ziyuan and Liu, Zhiyuan},
+  title = {Do digital actions improve next-stay prediction beyond mobility routines?
+           An action-realization mobility point process},
+  journal = {Travel Behaviour and Society},
+  volume = {47},
+  pages = {101461},
+  year = {2027},
+  doi = {10.1016/j.tbs.2026.101461}
+}
+```
+
+</details>
+
+## 开源许可
+
+原创代码采用 [MIT 许可证](LICENSE)。[LBS-IntentBench 数据集](https://github.com/lbs-researcher/LBS-IntentBench) 单独采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) 许可。署名与适用范围见[许可声明](NOTICE.md)。

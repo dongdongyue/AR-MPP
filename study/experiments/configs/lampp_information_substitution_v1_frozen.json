@@ -1,0 +1,68 @@
+{
+  "protocol_version": "1.0",
+  "frozen_at": "2026-07-29",
+  "seed": 20260727,
+  "confirmatory_payloads_allowed": 0,
+  "fields_for_downstream_value_screen": [
+    "target_category",
+    "action_type",
+    "travel_mode"
+  ],
+  "fields_eligible_for_semantic_recovery_after_support_audit": [
+    "target_category",
+    "action_type"
+  ],
+  "excluded_recovery_field": {
+    "field": "travel_mode",
+    "reason": "45.0% natural missingness, 27 heterogeneous values, and non-transport interface labels; still retained in the downstream value screen"
+  },
+  "masking": {
+    "rule": "remove the tested field from every current and prior action in the structured feature map and semantic sequence",
+    "target_category": "replace every target category with [MASKED]; retain POI aliases but never reveal category text",
+    "action_type": "replace every current and prior action type with [MASKED]",
+    "travel_mode": "remove the travel_mode structured feature; no semantic recovery is authorised"
+  },
+  "outer_user_folds": 5,
+  "inner_user_folds": 4,
+  "bootstrap_replicates": 2000,
+  "field_value_gate": {
+    "metric": "field_removed minus full Structured-LAMPP mean user-interval joint NLL",
+    "required_ci_lower_greater_than": 0.0,
+    "required_favourable_outer_folds": 4
+  },
+  "recovery_gate": {
+    "primary_metric": "action-level multiclass NLL",
+    "secondary_metrics": [
+      "Brier score",
+      "accuracy",
+      "ECE-10"
+    ],
+    "llm_must_beat": [
+      "outer-training empirical prior",
+      "multinomial logistic regression",
+      "character TF-IDF logistic regression",
+      "structured hash logistic regression",
+      "label-permuted control"
+    ],
+    "paired_bootstrap_ci_upper_less_than": 0.0,
+    "required_favourable_outer_folds": 4
+  },
+  "downstream_imputation_gate": {
+    "integration": "exact marginalisation over the missing categorical field",
+    "primary_metric": "mean user-interval joint NLL",
+    "llm_imputed_must_beat": [
+      "field-removed LAMPP",
+      "best non-LLM probabilistic imputation",
+      "label-permuted probabilistic imputation"
+    ],
+    "paired_bootstrap_ci_upper_less_than": 0.0,
+    "required_favourable_outer_folds": 4,
+    "report_full_information_gap_recovery": true
+  },
+  "stopping_rules": [
+    "A field failing the downstream value gate is not modelled by an LLM.",
+    "A field failing the recovery gate is not integrated into LAMPP.",
+    "No API model is evaluated unless a local Qwen variant passes all recovery and downstream gates.",
+    "No prompt, field, class grouping, metric, or subgroup is selected after observing the gate result."
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "protocol_version": "lampp_partial_observability_v1",
+  "frozen_at": "2026-07-29",
+  "research_question": "Can an LLM-derived posterior over a deployment-time missing action field recover part of the held-out joint time-place likelihood lost by a full-information LAMPP model?",
+  "analysis_population": {
+    "dataset": "open Task 3 only",
+    "users": 781,
+    "action_components": 43569,
+    "confirmatory_payloads_parsed": 0
+  },
+  "missingness_regime": {
+    "scope": "deployment-time complete removal of one eligible field from every action component belonging to an outer-test user",
+    "training_information": "full structured action information for outer-training users",
+    "fields": {
+      "target_category": {
+        "eligible": true,
+        "strongest_non_llm": "tfidf"
+      },
+      "action_type": {
+        "eligible": true,
+        "strongest_non_llm": "structured_hash"
+      },
+      "travel_mode": {
+        "eligible": false,
+        "reason": "failed the frozen downstream field-value gate"
+      }
+    }
+  },
+  "model_policy": {
+    "lampp_training": "fit one full-information learned LAMPP per frozen outer fold using the already selected L2 and epoch count",
+    "evaluation_variants": [
+      "full_information",
+      "missing_field",
+      "prior",
+      "strongest_non_llm",
+      "generic_qwen",
+      "joint_qwen",
+      "permuted_qwen"
+    ],
+    "latent_field_integration": "exact probability-weighted marginalisation of every action component's intensity and integrated intensity",
+    "hard_argmax_imputation": false,
+    "result_dependent_thresholds": false
+  },
+  "primary_outcome": "mean user-level joint interval time-place NLL",
+  "secondary_outcomes": [
+    "paired-user NLL difference versus missing_field",
+    "complete-information gap recovery fraction",
+    "favourable outer-fold count",
+    "action-attribution mean"
+  ],
+  "primary_success_gate": {
+    "comparison": "generic_qwen minus missing_field",
+    "ci_upper_less_than_zero": true,
+    "required_favourable_outer_folds": 4,
+    "requires_reaching_full_information": false,
+    "requires_beating_strongest_non_llm": false
+  },
+  "secondary_llm_specificity_gate": {
+    "comparison": "generic_qwen minus strongest_non_llm",
+    "ci_upper_less_than_zero": true,
+    "required_favourable_outer_folds": 4
+  },
+  "joint_qwen_policy": "reported as a prespecified secondary LLM variant under the same gates",
+  "probability_policy": {
+    "source": "frozen five-fold out-of-fold recovery_probabilities_all.npz",
+    "renormalise_after_float16_load": true,
+    "probability_floor": 1e-7,
+    "test_user_fold_must_match_lampp_outer_fold": true
+  },
+  "inference": {
+    "bootstrap_unit": "user",
+    "bootstrap_replicates": 2000,
+    "seed": 20260727,
+    "confidence_level": 0.95
+  },
+  "engineering_policy": {
+    "smoke_fold": 0,
+    "smoke_is_inferential": false,
+    "formal_protocol_changes_after_smoke": "implementation corrections only; disclose every correction"
+  },
+  "frozen_inputs_sha256": {
+    "task3_csv": "f093d275061cd5d42ff43f62dabecf75d06fe70b068ecaac660665ccaede316d",
+    "user_manifest": "1a3a042ad7b5d8010704ff7fcde6d231ecc54b8520086a739b4a61c84df12e16",
+    "lampp_config": "1a003e49f592c54904e0ac2506ab4d46210e41b45f07f024652d8af4c836a220",
+    "lampp_reference_results": "d7163e00055779c26171e0b0ef0feb867bc9b8302765ce3f8dde63398317eb68",
+    "field_value_results": "526325ecee9041dc1268fa88e04487987dc507e1feba8904e416ca3e75785621",
+    "recovery_results": "8bd4f349108d015b80ae5d2866a51bcb1da571b654c2e556082eb0676a19fd25",
+    "recovery_probabilities": "aab22574baf04d67df417952051eacaad87253064450012c6d549e349e675ed0"
+  }
+}

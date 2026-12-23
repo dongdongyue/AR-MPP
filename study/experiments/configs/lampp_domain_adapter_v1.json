@@ -1,0 +1,75 @@
+{
+  "protocol_version": "1.3",
+  "seed": 20260728,
+  "base_model_id": "Qwen/Qwen3-Embedding-0.6B",
+  "base_model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "embedding_dimension": 64,
+  "adapter_max_length": 512,
+  "source_serialization": "mandatory_candidate_anchor_then_priority_context_v1",
+  "context_behavior_order": "released_timestamp_descending",
+  "source_truncation_side": "right_after_mandatory_candidate_anchor",
+  "task3_embedding_max_length": 512,
+  "pooling": "last_token",
+  "embedding_normalization": "l2",
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.05,
+  "lora_target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj"
+  ],
+  "adapter_learning_rate": 0.0002,
+  "adapter_weight_decay": 0.01,
+  "adapter_max_epochs": 4,
+  "adapter_patience_epochs": 1,
+  "adapter_micro_batch_records": 2,
+  "adapter_max_candidate_texts_per_forward": 8,
+  "adapter_gradient_accumulation": 8,
+  "adapter_gradient_clip_norm": 1.0,
+  "adapter_validation_fraction": 0.15,
+  "adapter_split_key": "canonical_payload_sha256",
+  "mii_loss": "normalized_plackett_luce",
+  "cci_loss": "unweighted_candidate_bernoulli_bce",
+  "joint_loss_aggregation": "sum_nll_divided_by_labelled_candidate_decisions",
+  "mii_remove_post_trigger_behaviors": true,
+  "mii_exclude_empty_payloads": true,
+  "mii_group_duplicate_payloads": true,
+  "permutation_strata": {
+    "mii": [
+      "candidate_count"
+    ],
+    "cci": [
+      "candidate_count",
+      "answer_cardinality"
+    ]
+  },
+  "task3_allowed_splits": [
+    "development",
+    "validation"
+  ],
+  "task3_forbidden_split": "confirmatory",
+  "warmup_completed_stays": 5,
+  "outer_cv_folds": 5,
+  "inner_cv_folds": 4,
+  "residual_l2_grid": [
+    0.00001,
+    0.0001,
+    0.001
+  ],
+  "residual_learning_rate": 0.05,
+  "residual_max_epochs": 240,
+  "residual_patience": 32,
+  "bootstrap_replicates": 2000,
+  "semantic_head_parameters": [
+    "action_alpha_residual",
+    "action_mu_residual"
+  ],
+  "semantic_mark_reallocation": false,
+  "freeze_structured_backbone_before_residual_fit": true,
+  "api_runs_require_local_gate_pass": true,
+  "attention_backend": "sdpa",
+  "torch_dtype": "bfloat16",
+  "num_workers": 0
+}

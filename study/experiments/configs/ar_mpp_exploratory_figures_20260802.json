@@ -1,0 +1,17 @@
+{
+  "protocol_version": "exploratory-2026-08-02",
+  "seed": 20260727,
+  "bootstrap_replicates": 2000,
+  "hourly_horizons_start": 1,
+  "hourly_horizons_end": 168,
+  "calibration_horizons_hours": [6, 24, 72, 168],
+  "calibration_bins": 10,
+  "relation_bins": 10,
+  "minimum_group_events": 100,
+  "minimum_group_users": 50,
+  "realisation_grid_hours": [0.25, 0.5, 1, 2, 3, 6, 12, 24, 48, 72, 168],
+  "action_types": ["route", "poi_detail", "search", "navi"],
+  "output_formats": ["svg", "pdf", "png"],
+  "png_dpi": 300,
+  "confirmatory_payloads_allowed": false
+}

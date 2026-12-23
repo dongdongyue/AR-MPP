@@ -1,0 +1,23 @@
+{
+  "protocol_version": "1.0",
+  "seed": 20260727,
+  "warmup_completed_stays": 5,
+  "merge_same_poi_gap_minutes": 15,
+  "outer_cv_folds": 5,
+  "inner_cv_folds": 4,
+  "bootstrap_replicates": 2000,
+  "report_horizons_hours": [6, 24, 72, 168],
+  "learning_rate": 0.05,
+  "max_epochs": 480,
+  "patience": 48,
+  "l2_grid": [0.00001, 0.0001, 0.001],
+  "action_hash_features": 64,
+  "fixed_decay_half_lives_hours": [3, 6, 12, 24, 48, 96],
+  "gradient_clip_norm": 10.0,
+  "same_time_order": "stay_before_action",
+  "risk_clock": "previous_stay_end",
+  "action_clock": "calendar_time",
+  "action_resolution": "close_all_prior_exact_target_actions_after_first_strictly_later_target_stay",
+  "candidate_space": "prior_visited_union_prior_named_action_targets_union_new",
+  "lockbox_split": "confirmatory"
+}

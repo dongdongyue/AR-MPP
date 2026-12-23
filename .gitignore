@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+.venv*/
+.env*
+.vscode/
+.idea/
+LBS-IntentBench/
+outputs/
+**/results/
+data/raw/
+data/processed/
+*.pt
+*.npz
+*.npy
+*.pkl
+*.safetensors
+*.log
+.DS_Store
+model/
+*.egg-info/
+
+# Local project site and media production files
+/index.html
+/assets/city/*
+!/assets/city/journey.mp4
+/assets/render.py
+/docs/city.md

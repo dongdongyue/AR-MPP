@@ -1,0 +1,30 @@
+{
+  "confirmatory_payloads_parsed": 0,
+  "folds": [
+    {
+      "window_selection": {
+        "selected_width_hours": 3.0
+      }
+    },
+    {
+      "window_selection": {
+        "selected_width_hours": 3.0
+      }
+    },
+    {
+      "window_selection": {
+        "selected_width_hours": 3.0
+      }
+    },
+    {
+      "window_selection": {
+        "selected_width_hours": 3.0
+      }
+    },
+    {
+      "window_selection": {
+        "selected_width_hours": 3.0
+      }
+    }
+  ]
+}

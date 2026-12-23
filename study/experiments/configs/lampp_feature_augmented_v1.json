@@ -1,0 +1,27 @@
+{
+  "protocol_version": "lampp_feature_augmented_v1",
+  "status": "frozen",
+  "analysis_seed": 20260730,
+  "baseline_seed_offset": 30000,
+  "window_source": "outer-training nested rectangular-window selections in lampp_tbs_secondary_v1",
+  "pooled_action_features": [
+    "recent_action_present",
+    "log1p_recent_action_count",
+    "mean_64d_structured_action_hash"
+  ],
+  "time_head": "piecewise lognormal routine hazard multiplied by exp(linear pooled-action score)",
+  "place_head": "routine candidate softmax plus linear candidate-specific pooled-action features",
+  "action_representation": "fixed-window pooled covariates; no action-level realisation kernel",
+  "subgroups": [
+    "familiar_action_target",
+    "action_introduced_target"
+  ],
+  "primary_metrics": [
+    "mean user interval joint NLL",
+    "Top-1 exact-place accuracy",
+    "MRR",
+    "6-hour landmark Brier score"
+  ],
+  "bootstrap_replicates": 2000,
+  "confirmatory_payloads_allowed": false
+}

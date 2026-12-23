@@ -1,0 +1,23 @@
+{
+  "protocol_version": "action_transformer_mtpp_v1",
+  "status": "frozen",
+  "analysis_seed": 20260808,
+  "baseline_seed_offset": 40000,
+  "d_model": 16,
+  "attention_heads": 2,
+  "transformer_layers": 1,
+  "feedforward_dimensions": 32,
+  "dropout": 0.10,
+  "max_active_actions": 32,
+  "batch_intervals": 1024,
+  "learning_rate": 0.01,
+  "max_epochs": 60,
+  "patience": 8,
+  "minimum_validation_improvement": 0.0001,
+  "l2_grid": [0.00001, 0.0001, 0.001],
+  "gradient_clip_norm": 10.0,
+  "bootstrap_replicates": 2000,
+  "hourly_horizon_start": 1,
+  "hourly_horizon_end": 168,
+  "confirmatory_payloads_allowed": false
+}

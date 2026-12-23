@@ -1,0 +1,78 @@
+{
+  "users": 781,
+  "intervals": 24268,
+  "events": 23489,
+  "censored_intervals": 779,
+  "action_components": 43569,
+  "paired_user_bootstrap": {
+    "users": 781,
+    "mean_difference": -0.509846258349166,
+    "ci_lower": -0.5623662436422252,
+    "ci_upper": -0.4611519220113138,
+    "win_fraction": 0.8873239436619719
+  },
+  "input_sha256": "f093d275061cd5d42ff43f62dabecf75d06fe70b068ecaac660665ccaede316d",
+  "config_sha256": "1a003e49f592c54904e0ac2506ab4d46210e41b45f07f024652d8af4c836a220",
+  "folds": [
+    {
+      "routine": {
+        "selected_l2": 1e-05,
+        "selected_epochs": 181,
+        "test_mean_user_interval_nll": 4.1914224193525715
+      },
+      "learned": {
+        "selected_l2": 0.001,
+        "selected_epochs": 452,
+        "test_mean_user_interval_nll": 3.7051536337488367
+      }
+    },
+    {
+      "routine": {
+        "selected_l2": 1e-05,
+        "selected_epochs": 174,
+        "test_mean_user_interval_nll": 4.439548276295498
+      },
+      "learned": {
+        "selected_l2": 0.001,
+        "selected_epochs": 323,
+        "test_mean_user_interval_nll": 3.812914602790921
+      }
+    },
+    {
+      "routine": {
+        "selected_l2": 1e-05,
+        "selected_epochs": 180,
+        "test_mean_user_interval_nll": 4.331350922708026
+      },
+      "learned": {
+        "selected_l2": 0.001,
+        "selected_epochs": 280,
+        "test_mean_user_interval_nll": 3.8504386152850385
+      }
+    },
+    {
+      "routine": {
+        "selected_l2": 1e-05,
+        "selected_epochs": 174,
+        "test_mean_user_interval_nll": 4.188839289764194
+      },
+      "learned": {
+        "selected_l2": 0.001,
+        "selected_epochs": 326,
+        "test_mean_user_interval_nll": 3.73145881621057
+      }
+    },
+    {
+      "routine": {
+        "selected_l2": 1e-05,
+        "selected_epochs": 173,
+        "test_mean_user_interval_nll": 4.367939425741164
+      },
+      "learned": {
+        "selected_l2": 0.001,
+        "selected_epochs": 298,
+        "test_mean_user_interval_nll": 3.8697522364344534
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "stays": ["A", "C", "A", "C", "A", "C"],
+  "search_minute": -50,
+  "route_minute": 12,
+  "target": "B",
+  "query_minute": 30
+}
