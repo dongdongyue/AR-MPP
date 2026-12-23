@@ -65,6 +65,17 @@ Routine-MTPP 仅依据历史停留进行预测。只加入搜索记录时，AR-M
 
 *表中只列出 A 和 B，其余概率分配给其他候选地点。*
 
+### 复现论文主结果
+
+```bash
+python reproduce.py prepare
+python evaluate.py
+```
+
+第一条命令在本地缺少数据时，从 [LBS-IntentBench](https://github.com/lbs-researcher/LBS-IntentBench) 下载论文所用版本的 Task 3 数据（约 37 MB，[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)），校验 SHA-256，恢复用户划分并构建预测区间。已有文件会重新校验，不会覆盖。第二条命令按论文选定的超参数重新拟合两个模型，结果保存至 `outputs/refit.json`。
+
+[中文复现说明](docs/quickstart-zh.md) · [完整实验流程](docs/experiments.md)
+
 ## 方法原理
 
 规律项从离开上一站开始计时。每个动作则从发生时单独计时。到 09:40，出行者离开咖啡店已有 40 分钟，距搜索商场已有 90 分钟，距查询路线只有 28 分钟。

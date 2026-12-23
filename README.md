@@ -63,6 +63,17 @@ Routine-MTPP uses past stays alone. With only the search for B, AR-MPP still ran
 
 *Only A and B are shown. Other destinations account for the remaining probability.*
 
+### Reproduce the main results
+
+```bash
+python reproduce.py prepare
+python evaluate.py
+```
+
+The first command downloads the pinned [LBS-IntentBench](https://github.com/lbs-researcher/LBS-IntentBench) Task 3 CSV if missing (37 MB, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)), verifies SHA-256, restores the user splits and builds prediction intervals. Existing files are checked and never overwritten. The second command refits both models with the paper’s selected hyperparameters and writes `outputs/refit.json`.
+
+[Data and offline setup](docs/data.md#benchmark) · [Full reproduction guide](docs/experiments.md)
+
 ## Method
 
 The routine clock starts when the traveler leaves C. The earlier search keeps its own clock, and the route check starts a new one.

@@ -4,14 +4,16 @@
 |---|---|---|
 | Check the likelihood and action timing | `python -m unittest discover -s tests` | Synthetic |
 | Regenerate the overview as PDF and PNG | `python figures.py` | Bundled aggregates |
-| Verify the benchmark and partition | `python reproduce.py prepare` | [Task 3 CSV](data.md) |
+| Fetch, verify and preprocess Task 3 | `python reproduce.py prepare` | [Automatic download or local CSV](data.md#benchmark) |
 | Run a shortened outer fold | `python reproduce.py smoke` | Task 3 CSV |
 | Refit both primary models on all five folds | `python evaluate.py` | CSV and frozen tuning choices |
 | Repeat nested model selection | `python reproduce.py train` | Task 3 CSV |
 
-Run from the repository root with the environment in [README](../README.md). Use [the exact Task 3 CSV](data.md) for all commands below except figures and tests. Do not use Python's optimization flag because the research scripts include executable assertions.
+Run from the repository root with the environment in [README](../README.md). Run `python reproduce.py prepare` first. Only this stage fetches the pinned benchmark when missing. A verified local CSV lets you run the primary checks offline. See [data setup](data.md#benchmark) for the checksum and manual fallback. Do not use Python's optimization flag because the research scripts include executable assertions.
 
 ## Primary check
+
+After preparation, expect 781 users, 24,268 intervals (23,489 observed and 779 right-censored) and 43,569 action components. The smoke run is optional.
 
 ```bash
 python reproduce.py prepare

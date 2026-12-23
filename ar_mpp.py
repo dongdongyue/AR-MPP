@@ -26,9 +26,9 @@ MANIFEST = STUDY / "experiments/results/v4_p0/user_split_manifest.csv"
 def prepare(path=DATA):
     """Bind split labels to the exact benchmark CSV before parsing open histories."""
     if not path.is_file():
-        raise FileNotFoundError(f"Place the Task 3 CSV at {path}. See docs/data.md")
+        raise FileNotFoundError(f"Missing CSV at {path}. Run python reproduce.py prepare.")
     if source.sha256_path(path) != REFERENCE["input_sha256"]:
-        raise ValueError("Benchmark version or row order differs. See docs/data.md.")
+        raise ValueError(f"SHA-256 mismatch for {path}. Move the file aside and rerun python reproduce.py prepare.")
     labels = (ROOT / "reference/split.txt").read_text().strip()
     groups = dict(d="development", v="validation", c="confirmatory")
     with path.open(encoding="utf-8-sig", newline="") as stream:

@@ -21,7 +21,9 @@ The synthetic file in [data/example.json](../data/example.json) uses opaque plac
 
 ## Benchmark
 
-Obtain the original Task 3 data from [LBS-IntentBench](https://github.com/lbs-researcher/LBS-IntentBench) under its [CC BY-NC 4.0 terms](https://github.com/lbs-researcher/LBS-IntentBench/blob/main/LICENSE). Follow the upstream data access instructions. Place the original file at this path relative to the project root.
+Run `python reproduce.py prepare` from the project root. If the CSV is missing, this command downloads only the [Task 3 CSV](https://raw.githubusercontent.com/lbs-researcher/LBS-IntentBench/053d241f143ee7225b441452b3835883624edccf/data/task3_gmt/next_step_mobility_prediction.csv) (37,345,650 bytes) from [LBS-IntentBench at commit 053d241](https://github.com/lbs-researcher/LBS-IntentBench/tree/053d241f143ee7225b441452b3835883624edccf) under [CC BY-NC 4.0](https://github.com/lbs-researcher/LBS-IntentBench/blob/053d241f143ee7225b441452b3835883624edccf/LICENSE). It checks the downloaded bytes before installing the file. Existing files are verified offline and never replaced.
+
+**Offline or failed download.** Copy the linked CSV unchanged to the path below and rerun the same command. If an existing file fails verification, move it aside first. A failed transfer leaves no partial CSV at the destination. The command prints the checked counts and writes `study/experiments/results/v4_p0/user_split_manifest.csv` locally. Intervals and actions are built in memory and reconstructed by later runs.
 
 ```text
 LBS-IntentBench/data/task3_gmt/next_step_mobility_prediction.csv
