@@ -30,7 +30,7 @@
 
 <p align="center">
   <a href="README.md">English</a> · <strong>简体中文</strong><br>
-  <a href="#快速开始">快速开始</a> · <a href="#方法原理">方法原理</a> · <a href="#实验结果">实验结果</a> · <a href="#复现论文主结果">实验复现</a> · <a href="#引用论文">引用论文</a>
+  <a href="#快速开始">快速开始</a> · <a href="#方法原理">方法原理</a> · <a href="#项目结构">项目结构</a> · <a href="#实验结果">实验结果</a> · <a href="#复现论文主结果">实验复现</a> · <a href="#引用论文">引用论文</a>
 </p>
 
 **AR-MPP** 是一种带标记时间点过程模型，结合历史停留和数字动作，联合预测下一次停留的开始时间和目的地。
@@ -104,7 +104,36 @@ from ar_mpp.data import build_sequences
 from ar_mpp.training import fit_for_epochs
 ```
 
-[论文框架图与模型细节](docs/method.md) · [核心模型](ar_mpp/models/ar_mpp.py) · [训练代码](ar_mpp/training/trainer.py) · [代码结构](docs/quickstart-zh.md#代码结构)
+[论文框架图与模型细节](docs/method.md)
+
+## 项目结构
+
+```text
+AR-MPP/
+├── ar_mpp/             # 核心代码包
+│   ├── data/           # 序列构建
+│   ├── models/         # 主模型与基线
+│   ├── training/       # 参数学习
+│   ├── evaluation/     # 预测与评估
+│   └── missing_fields/ # 缺失字段处理
+├── configs/            # 实验配置
+├── examples/           # 模拟出行示例
+├── experiments/        # 论文实验
+├── reference/          # 参考结果
+├── tests/              # 自动化测试
+├── docs/               # 复现文档
+├── train.py            # 训练模型
+├── evaluate.py         # 评估模型
+├── reproduce.py        # 复现实验
+└── figures.py          # 绘制结果图
+```
+
+| 核心代码 | 实现内容 |
+| --- | --- |
+| [`ar_mpp.py`](ar_mpp/models/ar_mpp.py) | 将出行规律项与动作项相加，计算训练损失。 |
+| [`trainer.py`](ar_mpp/training/trainer.py) | 利用多位出行者的记录学习共享参数。 |
+| [`prediction.py`](ar_mpp/evaluation/prediction.py) | 给定下一次停留的开始时间，计算各目的地的概率。 |
+| [`marginalization.py`](ar_mpp/missing_fields/marginalization.py) | 按缺失字段各可能取值的概率加权计算动作贡献。 |
 
 ## 实验结果
 

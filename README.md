@@ -30,7 +30,7 @@
 
 <p align="center">
   <strong>English</strong> · <a href="README_CN.md">简体中文</a><br>
-  <a href="#quick-start">Quick Start</a> · <a href="#method">Method</a> · <a href="#results">Results</a> · <a href="#reproduce-the-main-results">Reproduction</a> · <a href="#citation">Citation</a>
+  <a href="#quick-start">Quick Start</a> · <a href="#method">Method</a> · <a href="#project-structure">Project Structure</a> · <a href="#results">Results</a> · <a href="#reproduce-the-main-results">Reproduction</a> · <a href="#citation">Citation</a>
 </p>
 
 **AR-MPP** is a marked temporal point process that predicts when and where a traveler will stop next using past stays and digital actions.
@@ -104,7 +104,36 @@ from ar_mpp.data import build_sequences
 from ar_mpp.training import fit_for_epochs
 ```
 
-[Full framework and model details](docs/method.md) · [Model source](ar_mpp/models/ar_mpp.py) · [Training](ar_mpp/training/trainer.py) · [Code structure](docs/experiments.md#model-map)
+[Full framework and model details](docs/method.md)
+
+## Project Structure
+
+```text
+AR-MPP/
+├── ar_mpp/             # Python package
+│   ├── data/           # Sequences
+│   ├── models/         # AR-MPP & baselines
+│   ├── training/       # Model fitting
+│   ├── evaluation/     # Prediction & metrics
+│   └── missing_fields/ # Field recovery
+├── configs/            # Study settings
+├── examples/           # Synthetic demo
+├── experiments/        # Paper experiments
+├── reference/          # Reference results
+├── tests/              # CPU checks
+├── docs/               # Guides
+├── train.py            # Train
+├── evaluate.py         # Evaluate
+├── reproduce.py        # Run experiments
+└── figures.py          # Plot results
+```
+
+| Core code | What to look for |
+| --- | --- |
+| [`ar_mpp.py`](ar_mpp/models/ar_mpp.py) | Combine routine and action intensities and compute the training loss. |
+| [`trainer.py`](ar_mpp/training/trainer.py) | Fit shared parameters across travelers. |
+| [`prediction.py`](ar_mpp/evaluation/prediction.py) | Compute destination probabilities given the next stay’s start time. |
+| [`marginalization.py`](ar_mpp/missing_fields/marginalization.py) | Average action contributions over possible field values using their probabilities. |
 
 ## Results
 
