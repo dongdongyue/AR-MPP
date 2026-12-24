@@ -68,6 +68,8 @@ Routine-MTPP uses past stays alone. With only the search for B, AR-MPP still ran
 
 *Only A and B are shown. Other destinations account for the remaining probability.*
 
+**Try a later route check.** Save [example.json](examples/example.json) as `trip.json` in the repository root. Change `route_minute` from 12 to 25 minutes after leaving C. Run `python examples/demo.py trip.json` and compare B’s probability at 40 minutes with **72.8%** above.
+
 ## Method
 
 The routine clock starts when the traveler leaves C. The earlier search keeps its own clock, and the route check starts a new one.
@@ -114,31 +116,31 @@ The `ar_mpp/models/` package includes AR-MPP and its baselines. The [experiments
 
 ```text
 AR-MPP/
-├─ ar_mpp/           # Package
-│ ├─ data/           # Events
-│ ├─ models/         # Models
-│ ├─ training/       # Fit, CV
-│ ├─ evaluation/     # Scores
-│ └─ missing_fields/ # RQ3
-├─ configs/          # Params
-├─ examples/         # Demo
-├─ experiments/      # Studies
-├─ reference/        # Scores
-├─ tests/            # Checks
-├─ docs/             # Guides
-├─ train.py          # Train
-├─ evaluate.py       # Refit
-├─ reproduce.py      # Run
-└─ figures.py        # Plot
+├── ar_mpp/
+│   ├── data/
+│   ├── models/
+│   ├── training/
+│   ├── evaluation/
+│   └── missing_fields/
+├── configs/
+├── examples/
+├── experiments/
+├── reference/
+├── tests/
+├── docs/
+├── train.py
+├── evaluate.py
+├── reproduce.py
+└── figures.py
 ```
 
-| Source | Input | Output |
+| Module | Input | Output |
 |---|---|---|
 | [Data](ar_mpp/data/sequences.py "sequences.py") | Stays and actions | At-risk intervals |
-| [Model](ar_mpp/models/ar_mpp.py "ar_mpp.py") | History and actions | Rates and loss |
-| [Fit](ar_mpp/training/trainer.py "trainer.py") | Training batches | Shared weights |
-| [Predict](ar_mpp/evaluation/prediction.py "prediction.py") | Rates at time *t* | P(place given *t*) |
-| [RQ3](ar_mpp/missing_fields/marginalization.py "marginalization.py") | Field weights and rates | Weighted action term |
+| [Model](ar_mpp/models/ar_mpp.py "ar_mpp.py") | Stays and actions | Intensity by place |
+| [Training](ar_mpp/training/trainer.py "trainer.py") | Training batches | Shared weights |
+| [Prediction](ar_mpp/evaluation/prediction.py "prediction.py") | Rates at time *t* | P(place given *t*) |
+| [Missing fields](ar_mpp/missing_fields/marginalization.py "marginalization.py") | Field values and weights | Weighted action term |
 
 <details>
 <summary>Use AR-MPP in another project</summary>

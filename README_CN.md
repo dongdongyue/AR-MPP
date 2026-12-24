@@ -68,6 +68,8 @@ Routine-MTPP 仅依据历史停留进行预测。只加入搜索记录时，AR-M
 
 *表中只列出 A 和 B，其余概率分配给其他候选地点。*
 
+**试试晚一点查路线。** 将 [example.json](examples/example.json) 复制到仓库根目录，命名为 `trip.json`。把 `route_minute` 从 12 改为 25，表示离开 C 后第 25 分钟才查路线。运行 `python examples/demo.py trip.json`，看看第 40 分钟商场 B 的概率与上表的 **72.8%** 相比有何变化。
+
 ## 方法原理
 
 规律项从离开上一站开始计时。每个动作则从发生时单独计时。到 09:40，出行者离开咖啡店已有 40 分钟，距搜索商场已有 90 分钟，距查询路线只有 28 分钟。
@@ -114,31 +116,31 @@ $$
 
 ```text
 AR-MPP/
-├─ ar_mpp/           # 代码包
-│ ├─ data/           # 序列
-│ ├─ models/         # 模型
-│ ├─ training/       # 训练
-│ ├─ evaluation/     # 评估
-│ └─ missing_fields/ # 缺失值
-├─ configs/          # 参数
-├─ examples/         # 示例
-├─ experiments/      # 实验
-├─ reference/        # 参考值
-├─ tests/            # 测试
-├─ docs/             # 指南
-├─ train.py          # 训练
-├─ evaluate.py       # 重训
-├─ reproduce.py      # 复现
-└─ figures.py        # 绘图
+├── ar_mpp/
+│   ├── data/
+│   ├── models/
+│   ├── training/
+│   ├── evaluation/
+│   └── missing_fields/
+├── configs/
+├── examples/
+├── experiments/
+├── reference/
+├── tests/
+├── docs/
+├── train.py
+├── evaluate.py
+├── reproduce.py
+└── figures.py
 ```
 
-| 源码 | 输入 | 输出 |
+| 模块 | 输入 | 输出 |
 |---|---|---|
 | [数据](ar_mpp/data/sequences.py "sequences.py") | 停留与动作记录 | 预测区间 |
-| [模型](ar_mpp/models/ar_mpp.py "ar_mpp.py") | 历史停留与动作 | 强度与损失 |
+| [模型](ar_mpp/models/ar_mpp.py "ar_mpp.py") | 历史停留与动作 | 各地点的强度 |
 | [训练](ar_mpp/training/trainer.py "trainer.py") | 训练批次 | 共享参数 |
-| [预测](ar_mpp/evaluation/prediction.py "prediction.py") | 时刻 *t* 的强度 | 目的地条件概率 |
-| [缺失值](ar_mpp/missing_fields/marginalization.py "marginalization.py") | 字段取值概率 | 加权动作贡献 |
+| [预测](ar_mpp/evaluation/prediction.py "prediction.py") | 时刻 *t* 的各地点强度 | 目的地条件概率 |
+| [缺失字段](ar_mpp/missing_fields/marginalization.py "marginalization.py") | 可能取值及其概率 | 加权动作贡献 |
 
 <details>
 <summary>在其他项目中使用 AR-MPP</summary>
