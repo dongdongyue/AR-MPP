@@ -30,16 +30,18 @@
 
 <p align="center">
   <a href="README.md">English</a> · <strong>简体中文</strong><br>
-  <a href="#快速开始">快速开始</a> · <a href="#方法原理">方法原理</a> · <a href="#项目结构">项目结构</a> · <a href="#实验结果">实验结果</a> · <a href="#复现论文主结果">实验复现</a> · <a href="#引用论文">引用论文</a>
+  <a href="#快速开始">快速开始</a> · <a href="#方法原理">方法原理</a> · <a href="#实验结果">实验结果</a> · <a href="#项目结构">项目结构</a> · <a href="#实验复现">实验复现</a> · <a href="#引用论文">引用论文</a>
 </p>
 
 **AR-MPP** 是一种带标记时间点过程模型，结合历史停留和数字动作，联合预测下一次停留的开始时间和目的地。
 
-一位出行者搜索了商场 B，却先去了咖啡店 C。离开 C 后，他又查了去 B 的路线。**这次查询会改变下一站的预测吗？** 每个动作都为特定地点提供一条线索，线索的强弱随时间变化。
+一位出行者搜索了商场 B，却先去了咖啡店 C。离开 C 后，他又查了去 B 的路线。**这次查询会改变下一站的预测吗？** 每个数字动作都可能反映出行者前往某地的意图。它对预测的影响会随时间变化。
 
 [![模拟出行过程。查询去商场的路线后，模型预测的首选地点从家 A 变为商场 B。](assets/demo.gif)](assets/city/journey.mp4)
 
 *模拟出行案例：一次路线查询如何改变下一站预测。* [完整演示（36 秒）](assets/city/journey.mp4)
+
+在 LBS-IntentBench 上，给定实际停留开始时刻，AR-MPP 的目的地 Top-1 准确率比 Routine-MTPP **提高了 9.11 个百分点**。
 
 ## 快速开始
 
@@ -66,17 +68,6 @@ Routine-MTPP 仅依据历史停留进行预测。只加入搜索记录时，AR-M
 
 *表中只列出 A 和 B，其余概率分配给其他候选地点。*
 
-### 复现论文主结果
-
-```bash
-python reproduce.py prepare
-python evaluate.py
-```
-
-第一条命令在本地缺少数据时，从 [LBS-IntentBench](https://github.com/lbs-researcher/LBS-IntentBench) 下载论文所用版本的 Task 3 数据（约 37 MB，[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)），校验 SHA-256，恢复用户划分并构建预测区间。已有文件会重新校验，不会覆盖。第二条命令按论文选定的超参数重新拟合 Routine-MTPP 和 AR-MPP，结果保存至 `outputs/refit.json`。
-
-[中文复现说明](docs/quickstart-zh.md) · [完整实验流程](docs/experiments.md)
-
 ## 方法原理
 
 规律项从离开上一站开始计时。每个动作则从发生时单独计时。到 09:40，出行者离开咖啡店已有 40 分钟，距搜索商场已有 90 分钟，距查询路线只有 28 分钟。
@@ -96,48 +87,11 @@ $$
 
 将各候选地点的强度相加，得到下一次停留开始的总强度。**给定停留开始时刻**，每个地点的强度占总强度的比例就是该地点的条件概率。
 
-在其他项目中复用模型时，先在仓库根目录运行 `python -m pip install -e .`。
-
-```python
-from ar_mpp.models import ARMPP
-from ar_mpp.data import build_sequences
-from ar_mpp.training import fit_for_epochs
-```
-
 [论文框架图与模型细节](docs/method.md)
-
-## 项目结构
-
-```text
-AR-MPP/
-├─ ar_mpp/           # 核心代码
-│ ├─ data/           # 数据序列
-│ ├─ models/         # 模型实现
-│ ├─ training/       # 训练
-│ ├─ evaluation/     # 评估
-│ └─ missing_fields/ # 缺失处理
-├─ configs/          # 实验配置
-├─ examples/         # 模拟示例
-├─ experiments/      # 扩展实验
-├─ reference/        # 参考结果
-├─ tests/            # 测试
-├─ docs/             # 复现指南
-├─ train.py          # 训练
-├─ evaluate.py       # 评估
-├─ reproduce.py      # 复现
-└─ figures.py        # 绘图
-```
-
-| 核心代码 | 实现内容 |
-| --- | --- |
-| [`ar_mpp.py`](ar_mpp/models/ar_mpp.py) | 强度分解与训练损失 |
-| [`trainer.py`](ar_mpp/training/trainer.py) | 共享参数估计 |
-| [`prediction.py`](ar_mpp/evaluation/prediction.py) | 给定停留开始时间的目的地概率 |
-| [`marginalization.py`](ar_mpp/missing_fields/marginalization.py) | 按字段取值概率加权的动作贡献 |
 
 ## 实验结果
 
-我们使用 LBS-IntentBench 中 781 名用户的数据，按用户进行五折交叉验证，在实际观测到的停留开始时刻对候选地点排序。与 Routine-MTPP 相比，**AR-MPP 的目的地 Top-1 准确率提高了 9.11 个百分点**。
+我们将 LBS-IntentBench 的 781 名用户分为五折进行交叉验证。Top-1 表示在实际停留开始时刻，模型将真实目的地排在首位的比例。
 
 | 模型 | 联合 NLL ↓ | Top-1 (%) ↑ |
 |---|---:|---:|
@@ -146,14 +100,81 @@ AR-MPP/
 | Action-Transformer-MTPP | 3.981 | 41.64 |
 | **AR-MPP** | **3.794** | **45.13** |
 
-**联合负对数似然**（NLL）同时评价停留开始时间与目的地的预测。**Brier 分数**衡量模型预测的概率与实际结果之间的均方误差，这里的结果是给定时距内是否开始了下一次停留。两项指标均越低越好。
+联合负对数似然（NLL）同时衡量时间和地点的预测表现，越低越好。
 
 - **哪些地点受益最大？** 当动作指向一个在历史停留中从未出现过的地点时，联合 NLL 降幅最大。若既无到访记录，也没有动作指向该地点，则归入 NEW。
-- **预测多远时更有帮助？** 对未来 6 小时内是否开始下一次停留，AR-MPP 给出的概率更准确。24 小时的差异区间跨过零，尚难判断优劣。预测未来 3 天和 7 天时，Routine-MTPP 表现更好。
+- **预测多远时更有帮助？** 预测未来 6 小时内是否开始下一次停留时，AR-MPP 更准。24 小时的差异尚不明确，3 天和 7 天时 Routine-MTPP 更准。这里用 Brier 分数衡量预测概率与实际结果之间的均方误差。
+- **动作类型缺失时怎么办？** 与只选最可能的类型相比，按概率加权汇总各类型的贡献可降低联合 NLL。[RQ3 论文值与修正值](docs/quickstart-zh.md#缺失字段评估)
 
-**缺失字段（RQ3）**　完整评估需使用 CUDA。论文值与修正后的存档值见[中文说明](docs/quickstart-zh.md#缺失字段评估)。
+[详细结果与图表](docs/results.md#中文实验图表)
 
-[复现实验](docs/experiments.md) · [数据与划分](docs/data.md) · [中文实验图表](docs/results.md#中文实验图表)
+## 项目结构
+
+模型与基线位于 `ar_mpp/models/`。[扩展实验](docs/experiments.md#extended-experiments)涵盖对照实验、预测时距和缺失字段。
+
+```text
+AR-MPP/
+├─ ar_mpp/           # 核心代码
+│ ├─ data/           # 序列构建
+│ ├─ models/         # 模型与基线
+│ ├─ training/       # 交叉验证
+│ ├─ evaluation/     # 预测评估
+│ └─ missing_fields/ # 缺失字段
+├─ configs/          # 实验配置
+├─ examples/         # 出行示例
+├─ experiments/      # 扩展实验
+├─ reference/        # 参考结果
+├─ tests/            # 自动测试
+├─ docs/             # 复现文档
+├─ train.py          # 模型训练
+├─ evaluate.py       # 五折重训
+├─ reproduce.py      # 实验流程
+└─ figures.py        # 结果绘图
+```
+
+| 模块 | 源码 | 功能 |
+|---|---|---|
+| 数据 | [sequences.py](ar_mpp/data/sequences.py) | 构造预测区间和训练批次 |
+| 模型 | [ar_mpp.py](ar_mpp/models/ar_mpp.py) | 强度分解与训练损失 |
+| 训练 | [trainer.py](ar_mpp/training/trainer.py) | 估计共享参数 |
+| 预测 | [prediction.py](ar_mpp/evaluation/prediction.py) | 给定开始时刻，计算地点概率 |
+| 缺失字段 | [marginalization.py](ar_mpp/missing_fields/marginalization.py) | 按取值概率加权计算动作贡献 |
+
+<details>
+<summary>在其他项目中使用 AR-MPP</summary>
+
+在仓库根目录运行 `python -m pip install -e .`。
+
+```python
+from ar_mpp.models import ARMPP
+from ar_mpp.data import build_sequences
+from ar_mpp.training import fit_for_epochs
+```
+
+</details>
+
+## 实验复现
+
+| 实验 | 任务 | 硬件 |
+|---|---|---|
+| [出行示例](#快速开始) | 模拟一次出行 | CPU |
+| [主实验](#复现论文主结果) | 五折重训 | CPU |
+| [扩展实验](docs/experiments.md#extended-experiments) | 基线、对照和预测时距 | CPU |
+| [RQ3](docs/quickstart-zh.md#缺失字段评估) | 基础字段恢复 | CPU |
+| [完整 RQ3](docs/quickstart-zh.md#缺失字段评估) | 嵌入模型对比 | CUDA GPU |
+
+主实验已在 CPU 上验证。完整的 GPU 对比实验尚未完成端到端验证。
+
+### 复现论文主结果
+
+```bash
+python reproduce.py prepare
+python evaluate.py
+```
+
+第一条命令在本地缺少数据时，从 [LBS-IntentBench](https://github.com/lbs-researcher/LBS-IntentBench) 下载论文所用版本的 Task 3 数据（约 37 MB，[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)），校验 SHA-256，恢复用户划分并构建预测区间。已有文件会重新校验，不会覆盖。第二条命令按论文选定的超参数重新拟合 Routine-MTPP 和 AR-MPP，结果保存至 `outputs/refit.json`。
+
+[中文复现说明](docs/quickstart-zh.md) · [完整实验流程](docs/experiments.md)
 
 ## 引用论文
 

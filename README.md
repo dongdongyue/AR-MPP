@@ -30,7 +30,7 @@
 
 <p align="center">
   <strong>English</strong> · <a href="README_CN.md">简体中文</a><br>
-  <a href="#quick-start">Quick Start</a> · <a href="#method">Method</a> · <a href="#project-structure">Project Structure</a> · <a href="#results">Results</a> · <a href="#reproduce-the-main-results">Reproduction</a> · <a href="#citation">Citation</a>
+  <a href="#quick-start">Quick Start</a> · <a href="#method">Method</a> · <a href="#results">Results</a> · <a href="#project-structure">Project Structure</a> · <a href="#reproduction">Reproduction</a> · <a href="#citation">Citation</a>
 </p>
 
 **AR-MPP** is a marked temporal point process that predicts when and where a traveler will stop next using past stays and digital actions.
@@ -40,6 +40,8 @@ A traveler searches for a mall (B) but stops at a café (C) first. After leaving
 [![A synthetic trip from home A to café C. A route check changes the predicted next stop from home A to mall B.](assets/demo.gif)](assets/city/journey.mp4)
 
 *A simulated trip shows how a route check changes the next-stay forecast.* [Full video (36 s)](assets/city/journey.mp4)
+
+On LBS-IntentBench, AR-MPP improved destination Top-1 accuracy by **9.11 percentage points** over Routine-MTPP when ranking destinations at the observed stay start time.
 
 ## Quick start
 
@@ -66,17 +68,6 @@ Routine-MTPP uses past stays alone. With only the search for B, AR-MPP still ran
 
 *Only A and B are shown. Other destinations account for the remaining probability.*
 
-### Reproduce the main results
-
-```bash
-python reproduce.py prepare
-python evaluate.py
-```
-
-The first command downloads the pinned [LBS-IntentBench](https://github.com/lbs-researcher/LBS-IntentBench) Task 3 CSV if missing (37 MB, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)), verifies SHA-256, restores the user splits and builds prediction intervals. Existing files are checked and never overwritten. The second command refits Routine-MTPP and AR-MPP with the paper’s selected hyperparameters and writes `outputs/refit.json`.
-
-[Data and offline setup](docs/data.md#benchmark) · [Full reproduction guide](docs/experiments.md)
-
 ## Method
 
 The routine clock starts when the traveler leaves C. The earlier search keeps its own clock, and the route check starts a new one.
@@ -96,48 +87,11 @@ $$
 
 Summing across destinations gives the rate at which a stay begins. Each destination’s share of that rate gives its probability **given the start time**.
 
-To use the model in another project, run `python -m pip install -e .` from this checkout.
-
-```python
-from ar_mpp.models import ARMPP
-from ar_mpp.data import build_sequences
-from ar_mpp.training import fit_for_epochs
-```
-
 [Full framework and model details](docs/method.md)
-
-## Project Structure
-
-```text
-AR-MPP/
-├─ ar_mpp/           # Package
-│ ├─ data/           # Sequences
-│ ├─ models/         # AR-MPP
-│ ├─ training/       # Fitting
-│ ├─ evaluation/     # Metrics
-│ └─ missing_fields/ # Recovery
-├─ configs/          # Settings
-├─ examples/         # Demo
-├─ experiments/      # Analyses
-├─ reference/        # Results
-├─ tests/            # CPU tests
-├─ docs/             # Guides
-├─ train.py          # Train
-├─ evaluate.py       # Evaluate
-├─ reproduce.py      # Reproduce
-└─ figures.py        # Plot
-```
-
-| Core code | What to look for |
-| --- | --- |
-| [`ar_mpp.py`](ar_mpp/models/ar_mpp.py) | Intensity and training loss |
-| [`trainer.py`](ar_mpp/training/trainer.py) | Shared parameter fitting |
-| [`prediction.py`](ar_mpp/evaluation/prediction.py) | Destination probabilities given start time |
-| [`marginalization.py`](ar_mpp/missing_fields/marginalization.py) | Probability-weighted action contributions |
 
 ## Results
 
-**AR-MPP improved destination Top-1 accuracy by 9.11 percentage points** over Routine-MTPP. We evaluated 781 LBS-IntentBench users across five user-level folds, ranking destinations at the observed stay start time.
+We split 781 LBS-IntentBench users into five folds. Top-1 measures how often the correct destination ranked first at the observed start time.
 
 | Model | Joint NLL ↓ | Top-1 (%) ↑ |
 |---|---:|---:|
@@ -146,14 +100,81 @@ AR-MPP/
 | Action-Transformer-MTPP | 3.981 | 41.64 |
 | **AR-MPP** | **3.794** | **45.13** |
 
-**Joint negative log-likelihood (NLL)** evaluates stay times and destinations together. The **Brier score** measures the squared error of the predicted probability that a stay begins within a given horizon. Lower is better for both.
+Joint negative log-likelihood (NLL) evaluates time and destination together. Lower is better.
 
 - **Which destinations benefit most?** Joint NLL fell most when an action named a place absent from the traveler’s recorded stays. NEW means neither a prior stay nor an action identified the place.
-- **How far ahead?** AR-MPP better predicted whether a stay would begin within 6 hours. The 24-hour interval crosses zero. Routine-MTPP performed better at 3 and 7 days.
+- **How far ahead?** AR-MPP predicted whether a stay would begin within 6 hours more accurately. The 24-hour difference was inconclusive. Routine-MTPP performed better at 3 and 7 days. We used the Brier score, the mean squared error of these probability forecasts.
+- **What if a field is missing?** Weighting possible action types improved joint NLL over choosing only the most likely type. [Published and corrected RQ3 results](docs/results.md#missing-fields)
 
-**Missing fields (RQ3)** require CUDA for the full evaluation. See [setup and verification status](docs/experiments.md#missing-fields) and [published vs. corrected results](docs/results.md#missing-fields).
+[Detailed results and plots](docs/results.md)
 
-[Reproduce experiments](docs/experiments.md) · [Data and splits](docs/data.md) · [Detailed results and plots](docs/results.md)
+## Project Structure
+
+The `ar_mpp/models/` package includes AR-MPP and its baselines. The [experiments](docs/experiments.md#extended-experiments) cover controls, forecast horizons and missing fields.
+
+```text
+AR-MPP/
+├─ ar_mpp/           # Package
+│ ├─ data/           # Sequences
+│ ├─ models/         # Models
+│ ├─ training/       # Fit & CV
+│ ├─ evaluation/     # Scoring
+│ └─ missing_fields/ # Recovery
+├─ configs/          # Settings
+├─ examples/         # Demo
+├─ experiments/      # Analyses
+├─ reference/        # Results
+├─ tests/            # CPU tests
+├─ docs/             # Guides
+├─ train.py          # Fit
+├─ evaluate.py       # Refit
+├─ reproduce.py      # Pipeline
+└─ figures.py        # Plots
+```
+
+| Step | Source | Purpose |
+|---|---|---|
+| Data | [sequences.py](ar_mpp/data/sequences.py) | Build intervals and batches |
+| Model | [ar_mpp.py](ar_mpp/models/ar_mpp.py) | Intensity and loss |
+| Fit | [trainer.py](ar_mpp/training/trainer.py) | Learn shared parameters |
+| Predict | [prediction.py](ar_mpp/evaluation/prediction.py) | Rank places given start time |
+| RQ3 | [marginalization.py](ar_mpp/missing_fields/marginalization.py) | Weight contributions by field probability |
+
+<details>
+<summary>Use AR-MPP in another project</summary>
+
+Run `python -m pip install -e .` from this checkout.
+
+```python
+from ar_mpp.models import ARMPP
+from ar_mpp.data import build_sequences
+from ar_mpp.training import fit_for_epochs
+```
+
+</details>
+
+## Reproduction
+
+| Run | What it checks | Hardware |
+|---|---|---|
+| [Demo](#quick-start) | One synthetic trip | CPU |
+| [Main results](#reproduce-the-main-results) | Five-fold refit | CPU |
+| [Extensions](docs/experiments.md#extended-experiments) | Baselines, controls and horizons | CPU |
+| [RQ3](docs/experiments.md#missing-fields) | Field recovery | CPU |
+| [Full RQ3](docs/experiments.md#missing-fields) | Embedding models | CUDA GPU |
+
+The CPU refit has been verified. The full GPU comparison has not yet been verified end to end.
+
+### Reproduce the main results
+
+```bash
+python reproduce.py prepare
+python evaluate.py
+```
+
+The first command downloads the pinned [LBS-IntentBench](https://github.com/lbs-researcher/LBS-IntentBench) Task 3 CSV if missing (37 MB, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)), verifies SHA-256, restores the user splits and builds prediction intervals. Existing files are checked and never overwritten. The second command refits Routine-MTPP and AR-MPP with the paper’s selected hyperparameters and writes `outputs/refit.json`.
+
+[Data and offline setup](docs/data.md#benchmark) · [Full reproduction guide](docs/experiments.md)
 
 ## Citation
 
