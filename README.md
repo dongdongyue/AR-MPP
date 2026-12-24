@@ -110,30 +110,30 @@ from ar_mpp.training import fit_for_epochs
 
 ```text
 AR-MPP/
-├── ar_mpp/             # Python package
-│   ├── data/           # Sequences
-│   ├── models/         # AR-MPP & baselines
-│   ├── training/       # Model fitting
-│   ├── evaluation/     # Prediction & metrics
-│   └── missing_fields/ # Field recovery
-├── configs/            # Study settings
-├── examples/           # Synthetic demo
-├── experiments/        # Paper experiments
-├── reference/          # Reference results
-├── tests/              # CPU checks
-├── docs/               # Guides
-├── train.py            # Train
-├── evaluate.py         # Evaluate
-├── reproduce.py        # Run experiments
-└── figures.py          # Plot results
+├─ ar_mpp/           # Package
+│ ├─ data/           # Sequences
+│ ├─ models/         # AR-MPP
+│ ├─ training/       # Fitting
+│ ├─ evaluation/     # Metrics
+│ └─ missing_fields/ # Recovery
+├─ configs/          # Settings
+├─ examples/         # Demo
+├─ experiments/      # Analyses
+├─ reference/        # Results
+├─ tests/            # CPU tests
+├─ docs/             # Guides
+├─ train.py          # Train
+├─ evaluate.py       # Evaluate
+├─ reproduce.py      # Reproduce
+└─ figures.py        # Plot
 ```
 
 | Core code | What to look for |
 | --- | --- |
-| [`ar_mpp.py`](ar_mpp/models/ar_mpp.py) | Combine routine and action intensities and compute the training loss. |
-| [`trainer.py`](ar_mpp/training/trainer.py) | Fit shared parameters across travelers. |
-| [`prediction.py`](ar_mpp/evaluation/prediction.py) | Compute destination probabilities given the next stay’s start time. |
-| [`marginalization.py`](ar_mpp/missing_fields/marginalization.py) | Average action contributions over possible field values using their probabilities. |
+| [`ar_mpp.py`](ar_mpp/models/ar_mpp.py) | Intensity and training loss |
+| [`trainer.py`](ar_mpp/training/trainer.py) | Shared parameter fitting |
+| [`prediction.py`](ar_mpp/evaluation/prediction.py) | Destination probabilities given start time |
+| [`marginalization.py`](ar_mpp/missing_fields/marginalization.py) | Probability-weighted action contributions |
 
 ## Results
 
