@@ -114,31 +114,31 @@ $$
 
 ```text
 AR-MPP/
-├─ ar_mpp/           # 核心代码
-│ ├─ data/           # 序列构建
-│ ├─ models/         # 模型与基线
-│ ├─ training/       # 交叉验证
-│ ├─ evaluation/     # 预测评估
-│ └─ missing_fields/ # 缺失字段
-├─ configs/          # 实验配置
-├─ examples/         # 出行示例
-├─ experiments/      # 扩展实验
-├─ reference/        # 参考结果
-├─ tests/            # 自动测试
-├─ docs/             # 复现文档
-├─ train.py          # 模型训练
-├─ evaluate.py       # 五折重训
-├─ reproduce.py      # 实验流程
-└─ figures.py        # 结果绘图
+├─ ar_mpp/           # 代码包
+│ ├─ data/           # 序列
+│ ├─ models/         # 模型
+│ ├─ training/       # 训练
+│ ├─ evaluation/     # 评估
+│ └─ missing_fields/ # 缺失值
+├─ configs/          # 参数
+├─ examples/         # 示例
+├─ experiments/      # 实验
+├─ reference/        # 参考值
+├─ tests/            # 测试
+├─ docs/             # 指南
+├─ train.py          # 训练
+├─ evaluate.py       # 重训
+├─ reproduce.py      # 复现
+└─ figures.py        # 绘图
 ```
 
-| 模块 | 源码 | 功能 |
+| 源码 | 输入 | 输出 |
 |---|---|---|
-| 数据 | [sequences.py](ar_mpp/data/sequences.py) | 构造预测区间和训练批次 |
-| 模型 | [ar_mpp.py](ar_mpp/models/ar_mpp.py) | 强度分解与训练损失 |
-| 训练 | [trainer.py](ar_mpp/training/trainer.py) | 估计共享参数 |
-| 预测 | [prediction.py](ar_mpp/evaluation/prediction.py) | 给定开始时刻，计算地点概率 |
-| 缺失字段 | [marginalization.py](ar_mpp/missing_fields/marginalization.py) | 按取值概率加权计算动作贡献 |
+| [数据](ar_mpp/data/sequences.py "sequences.py") | 停留与动作记录 | 预测区间 |
+| [模型](ar_mpp/models/ar_mpp.py "ar_mpp.py") | 历史停留与动作 | 强度与损失 |
+| [训练](ar_mpp/training/trainer.py "trainer.py") | 训练批次 | 共享参数 |
+| [预测](ar_mpp/evaluation/prediction.py "prediction.py") | 时刻 *t* 的强度 | 目的地条件概率 |
+| [缺失值](ar_mpp/missing_fields/marginalization.py "marginalization.py") | 字段取值概率 | 加权动作贡献 |
 
 <details>
 <summary>在其他项目中使用 AR-MPP</summary>

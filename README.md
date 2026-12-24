@@ -115,30 +115,30 @@ The `ar_mpp/models/` package includes AR-MPP and its baselines. The [experiments
 ```text
 AR-MPP/
 ├─ ar_mpp/           # Package
-│ ├─ data/           # Sequences
+│ ├─ data/           # Events
 │ ├─ models/         # Models
-│ ├─ training/       # Fit & CV
-│ ├─ evaluation/     # Scoring
-│ └─ missing_fields/ # Recovery
-├─ configs/          # Settings
+│ ├─ training/       # Fit, CV
+│ ├─ evaluation/     # Scores
+│ └─ missing_fields/ # RQ3
+├─ configs/          # Params
 ├─ examples/         # Demo
-├─ experiments/      # Analyses
-├─ reference/        # Results
-├─ tests/            # CPU tests
+├─ experiments/      # Studies
+├─ reference/        # Scores
+├─ tests/            # Checks
 ├─ docs/             # Guides
-├─ train.py          # Fit
+├─ train.py          # Train
 ├─ evaluate.py       # Refit
-├─ reproduce.py      # Pipeline
-└─ figures.py        # Plots
+├─ reproduce.py      # Run
+└─ figures.py        # Plot
 ```
 
-| Step | Source | Purpose |
+| Source | Input | Output |
 |---|---|---|
-| Data | [sequences.py](ar_mpp/data/sequences.py) | Build intervals and batches |
-| Model | [ar_mpp.py](ar_mpp/models/ar_mpp.py) | Intensity and loss |
-| Fit | [trainer.py](ar_mpp/training/trainer.py) | Learn shared parameters |
-| Predict | [prediction.py](ar_mpp/evaluation/prediction.py) | Rank places given start time |
-| RQ3 | [marginalization.py](ar_mpp/missing_fields/marginalization.py) | Weight contributions by field probability |
+| [Data](ar_mpp/data/sequences.py "sequences.py") | Stays and actions | At-risk intervals |
+| [Model](ar_mpp/models/ar_mpp.py "ar_mpp.py") | History and actions | Rates and loss |
+| [Fit](ar_mpp/training/trainer.py "trainer.py") | Training batches | Shared weights |
+| [Predict](ar_mpp/evaluation/prediction.py "prediction.py") | Rates at time *t* | P(place given *t*) |
+| [RQ3](ar_mpp/missing_fields/marginalization.py "marginalization.py") | Field weights and rates | Weighted action term |
 
 <details>
 <summary>Use AR-MPP in another project</summary>
@@ -155,15 +155,15 @@ from ar_mpp.training import fit_for_epochs
 
 ## Reproduction
 
-| Run | What it checks | Hardware |
+| Run | What it checks | Device |
 |---|---|---|
-| [Demo](#quick-start) | One synthetic trip | CPU |
+| [Demo](#quick-start) | One trip | CPU |
 | [Main results](#reproduce-the-main-results) | Five-fold refit | CPU |
-| [Extensions](docs/experiments.md#extended-experiments) | Baselines, controls and horizons | CPU |
+| [Extra tests](docs/experiments.md#extended-experiments) | Baselines and controls | CPU |
 | [RQ3](docs/experiments.md#missing-fields) | Field recovery | CPU |
-| [Full RQ3](docs/experiments.md#missing-fields) | Embedding models | CUDA GPU |
+| [Full RQ3](docs/experiments.md#missing-fields) | Encoder models | GPU |
 
-The CPU refit has been verified. The full GPU comparison has not yet been verified end to end.
+The CPU refit has been verified. The full RQ3 comparison requires a CUDA GPU and has not yet been verified end to end.
 
 ### Reproduce the main results
 
